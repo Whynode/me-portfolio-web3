@@ -24,7 +24,7 @@ const projectDatabase = {
       'Optimasi SEO untuk visibilitas google',
     ],
     challenges: 'Menangani lonjakan traffic yang signifikan saat periode PPDB berlangsung, serta memastikan website dapat diakses dengan cepat meskipun dalam kondisi jaringan sekolah yang terbatas.',
-    liveUrl: 'https://web-ti-lemon.vercel.app/',
+    liveUrl: 'https://www.smkti.sch.id',
   },
   'vico-prd-generator': {
     title: 'VICO | PRD Generator',
