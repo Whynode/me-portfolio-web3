@@ -15,9 +15,9 @@ export default function Hero() {
   const id = lang === 'id';
 
   const stats = [
-    { num: '880K+', label: id ? 'Dokumen hukum terindeks' : 'Legal documents indexed' },
-    { num: '12K+', label: id ? 'Lowongan aktif' : 'Active job listings' },
-    { num: '5', label: id ? 'Produk dibangun dan dipimpin' : 'Products built and led' },
+    { num: '880K+', label: id ? 'Dokumen hukum' : 'Legal docs' },
+    { num: '12K+', label: id ? 'Lowongan' : 'Job listings' },
+    { num: '5', label: id ? 'Produk AI' : 'AI products' },
   ];
 
   return (
@@ -46,11 +46,11 @@ export default function Hero() {
           </motion.div>
 
           {/* Plain figures, like the first version. */}
-          <motion.dl {...rise(0.48)} className="mt-12 pt-7 border-t border-glass-border flex flex-wrap gap-x-10 gap-y-5">
+          <motion.dl {...rise(0.48)} className="mt-12 flex flex-wrap gap-x-12 gap-y-5">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col-reverse">
-                <dt className="mt-1 text-[13px] text-text-muted">{s.label}</dt>
-                <dd className="text-3xl md:text-[34px] font-medium text-text-primary tracking-tight">{s.num}</dd>
+                <dt className="mt-2 text-[13px] text-text-dim">{s.label}</dt>
+                <dd className="text-[28px] md:text-[30px] font-medium text-text-primary tracking-tight leading-none">{s.num}</dd>
               </div>
             ))}
           </motion.dl>

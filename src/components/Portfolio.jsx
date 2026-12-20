@@ -75,9 +75,31 @@ function ProjectCard({ project }) {
   );
 }
 
+function FeaturedCard({ project, id }) {
+  return (
+    <Link to={`/project/${project.slug}`} className="glass-card-interactive group grid lg:grid-cols-[1.55fr_1fr] gap-2 p-2">
+      <div className="aspect-[16/10] overflow-hidden rounded-[13px] bg-bg-elevated">
+        <img
+          src={project.image}
+          alt={project.title}
+          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+        />
+      </div>
+      <div className="flex flex-col justify-center p-5 md:p-8">
+        <p className="text-[12px] text-text-dim">{project.category}</p>
+        <h3 className="mt-1 text-3xl md:text-[38px] font-medium text-text-primary tracking-tight group-hover:text-accent transition-colors">{project.title}</h3>
+        <p className="mt-4 text-[16px] text-text-muted leading-relaxed">{project.description}</p>
+        <p className="mt-5 text-[13px] text-text-dim">{project.tech.join(' · ')}</p>
+        <span className="btn-primary self-start mt-7">{id ? 'Lihat detail' : 'View details'} <span aria-hidden>→</span></span>
+      </div>
+    </Link>
+  );
+}
+
 export default function Portfolio() {
   const { lang } = useLanguage();
   const id = lang === 'id';
+  const [first, ...rest] = projects(id);
 
   return (
     <section id="portfolio" className="rail-section">
@@ -87,14 +109,25 @@ export default function Portfolio() {
         subtitle={id ? 'Lima produk yang saya bangun dan pimpin, semuanya aktif.' : 'Five products I built and led, all of them live.'}
       />
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {projects(id).map((p, i) => (
+      {/* JagaHukum leads as one large card, the other four sit in a row beneath it. */}
+      <motion.div
+        initial={{ opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true, margin: '-40px' }}
+        transition={{ duration: 0.5 }}
+        className="mb-5"
+      >
+        <FeaturedCard project={first} id={id} />
+      </motion.div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {rest.map((p, i) => (
           <motion.div
             key={p.slug}
             initial={{ opacity: 0, y: 16 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
-            transition={{ delay: (i % 3) * 0.08, duration: 0.5 }}
+            transition={{ delay: i * 0.07, duration: 0.5 }}
           >
             <ProjectCard project={p} />
           </motion.div>
