@@ -47,11 +47,11 @@ export default function AboutMe() {
         ))}
       </dl>
 
-      <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-10 gap-y-10">
+      <div className="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {values(id).map((v, i) => (
-          <div key={v.title}>
-            <p className="text-[12px] text-text-dim tabular-nums">0{i + 1}</p>
-            <h3 className="mt-3 text-[17px] font-medium text-text-primary">{v.title}</h3>
+          <div key={v.title} className="glass-card-interactive p-6">
+            <span className="tile text-[14px] font-medium tabular-nums">0{i + 1}</span>
+            <h3 className="mt-6 text-[17px] font-medium text-text-primary">{v.title}</h3>
             <p className="mt-2 text-[14px] text-text-muted leading-relaxed">{v.desc}</p>
           </div>
         ))}

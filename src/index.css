@@ -16,7 +16,12 @@
   --accent-soft: #7a5cb8;
   --line: rgba(40, 24, 72, 0.13);
   --line-strong: rgba(40, 24, 72, 0.3);
-  --glass: #ffffff;
+  /* 3D glass: lighter top, hairline edge, bright top bevel, neutral drop. No colored glow. */
+  --glass: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(250, 248, 253, 0.82) 100%);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(40, 24, 72, 0.04);
+  --drop: 0 1px 2px rgba(26, 21, 35, 0.05), 0 10px 28px -14px rgba(26, 21, 35, 0.16);
+  --drop-hover: 0 2px 4px rgba(26, 21, 35, 0.06), 0 20px 40px -18px rgba(26, 21, 35, 0.24);
+  --tile: linear-gradient(160deg, #ffffff 0%, #efeaf7 100%);
   --glass-nav: rgba(247, 245, 250, 0.74);
   --grain-opacity: 0.05;
   color-scheme: light;
@@ -34,7 +39,11 @@
   --accent-soft: #c9b6f0;
   --line: rgba(220, 205, 255, 0.11);
   --line-strong: rgba(220, 205, 255, 0.26);
-  --glass: #121017;
+  --glass: linear-gradient(180deg, rgba(34, 29, 43, 0.92) 0%, rgba(20, 17, 26, 0.88) 100%);
+  --bevel: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -1px 0 rgba(0, 0, 0, 0.4);
+  --drop: 0 1px 2px rgba(0, 0, 0, 0.5), 0 14px 32px -16px rgba(0, 0, 0, 0.8);
+  --drop-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 24px 44px -18px rgba(0, 0, 0, 0.9);
+  --tile: linear-gradient(160deg, #2a2335 0%, #181420 100%);
   --glass-nav: rgba(11, 9, 16, 0.72);
   --grain-opacity: 0.06;
   color-scheme: dark;
@@ -112,17 +121,34 @@
 }
 
 @layer utilities {
-  /* Flat surface with a hairline border. No glow, no shadow. */
+  /* Glass card. Static shadows only, no backdrop blur, so it stays cheap on phones. */
   .glass-card,
   .glass-card-interactive {
     background: var(--glass);
     border: 1px solid var(--line);
-    border-radius: 16px;
+    border-radius: 18px;
+    box-shadow: var(--bevel), var(--drop);
   }
   .glass-card-interactive {
-    transition: border-color 0.25s ease;
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
   }
-  .glass-card-interactive:hover { border-color: var(--line-strong); }
+  @media (hover: hover) {
+    .glass-card-interactive:hover {
+      transform: translateY(-3px);
+      border-color: var(--line-strong);
+      box-shadow: var(--bevel), var(--drop-hover);
+    }
+  }
+
+  /* Small raised tile for icons and step numbers. */
+  .tile {
+    @apply inline-flex items-center justify-center rounded-xl text-accent;
+    width: 44px;
+    height: 44px;
+    background: var(--tile);
+    border: 1px solid var(--line);
+    box-shadow: var(--bevel), 0 4px 10px -6px rgba(0, 0, 0, 0.25);
+  }
 
   /* Only the navbar and modals blur what is behind them. */
   .glass-strong {
@@ -133,14 +159,18 @@
 
   .btn-primary {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition;
-    background: var(--accent);
+    background: linear-gradient(180deg, color-mix(in oklab, var(--accent) 88%, white) 0%, var(--accent) 100%);
     color: var(--accent-fg);
+    border: 1px solid color-mix(in oklab, var(--accent) 80%, black);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 1px 2px rgba(0, 0, 0, 0.15), 0 6px 14px -8px rgba(0, 0, 0, 0.35);
   }
-  .btn-primary:hover { opacity: 0.88; }
+  .btn-primary:hover { filter: brightness(1.05); }
+  .btn-primary:active, .btn-secondary:active { transform: translateY(1px); }
   .btn-secondary {
     @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-text-primary transition;
     background: var(--glass);
     border: 1px solid var(--line-strong);
+    box-shadow: var(--bevel), 0 1px 2px rgba(0, 0, 0, 0.06);
   }
   .btn-secondary:hover { border-color: var(--accent); }
 
