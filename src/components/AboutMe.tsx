@@ -1,6 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { useLanguage } from './Navbar';
+import { useSmartJustify } from '../hooks/useSmartJustify';
 
 const facts = (id: boolean) => [
   { label: id ? 'Berbasis di' : 'Based in', value: id ? 'Jawa Barat, Indonesia' : 'West Java, Indonesia' },
@@ -15,6 +16,7 @@ const N = ({ children }: { children: React.ReactNode }) => <span className="text
 export default function AboutMe() {
   const { lang } = useLanguage();
   const id = lang === 'id';
+  const statementRef = useSmartJustify<HTMLParagraphElement>([lang]);
 
   return (
     <section id="about" className="rail-section">
@@ -22,11 +24,12 @@ export default function AboutMe() {
           Hook and close are bright, the proof is muted with its numbers lit, so a 10 second skim still lands.
           Font sizes 31 (ID) and 30 (EN) were measured at full content width so the last line is about 90% full before justifying it. */}
       <motion.p
+        ref={statementRef}
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-        className={`text-[20px] ${id ? 'md:text-[31px]' : 'md:text-[30px]'} leading-[1.42] font-medium tracking-[-0.02em] text-text-muted text-justify [text-align-last:center] md:[text-align-last:justify]`}
+        className={`text-[20px] ${id ? 'md:text-[31px]' : 'md:text-[30px]'} leading-[1.42] font-medium tracking-[-0.02em] text-text-muted text-justify`}
       >
         {id ? (
           <>

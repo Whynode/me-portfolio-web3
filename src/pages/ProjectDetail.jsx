@@ -3,7 +3,14 @@ import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import Footer from '../components/Footer';
 import { useLanguage } from '../components/Navbar';
+import { useSmartJustify } from '../hooks/useSmartJustify';
 import { getProjects, projectKeys, GALLERY_SIZE, galleryImage, galleryThumb, techNote } from '../data/projects';
+
+// Justified paragraph whose last line only stretches when it is nearly full.
+function JustifiedText({ className, children, deps }) {
+  const ref = useSmartJustify(deps);
+  return <p ref={ref} className={className}>{children}</p>;
+}
 
 // Marketplace style gallery: one large view, a single row of ten thumbnails underneath (swipeable on phones).
 function Gallery({ slug, title, isId }) {
@@ -85,9 +92,9 @@ export default function ProjectDetail() {
 
       {/* Overview in the About style: one dense justified block. */}
       <section className="rail-section">
-        <p className="text-[18px] md:text-[30px] leading-[1.42] font-medium tracking-[-0.02em] text-text-muted text-justify md:[text-align-last:justify]">
+        <JustifiedText deps={[key, lang]} className="text-[18px] md:text-[30px] leading-[1.42] font-medium tracking-[-0.02em] text-text-muted text-justify">
           {project.overview}
-        </p>
+        </JustifiedText>
       </section>
 
       {/* One column: features, then technology, then the problem and solution pair. */}
@@ -125,7 +132,7 @@ export default function ProjectDetail() {
             ].map(([label, text]) => (
               <div key={label} className="glass-card p-6">
                 <p className="text-[13px] font-medium text-accent">{label}</p>
-                <p className="mt-2.5 text-[15px] text-text-muted leading-relaxed text-justify md:[text-align-last:justify]">{text}</p>
+                <JustifiedText deps={[key, lang]} className="mt-2.5 text-[15px] text-text-muted leading-relaxed text-justify">{text}</JustifiedText>
               </div>
             ))}
           </div>
