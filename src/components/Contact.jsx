@@ -11,7 +11,7 @@ export default function Contact() {
   const rows = [
     { label: 'Email', value: EMAIL, href: `mailto:${EMAIL}` },
     { label: 'LinkedIn', value: 'linkedin.com/in/aryasuhendra', href: 'https://www.linkedin.com/in/aryasuhendra' },
-    { label: id ? 'Lokasi' : 'Location', value: id ? 'Indramayu, Indonesia. Siap remote.' : 'Indramayu, Indonesia. Open to remote.' },
+    { label: id ? 'Lokasi' : 'Location', value: id ? 'Jawa Barat, Indonesia. Siap remote.' : 'West Java, Indonesia. Open to remote.' },
   ];
 
   const onSubmit = (e) => {
@@ -29,12 +29,12 @@ export default function Contact() {
         subtitle={id ? 'Saya terbuka untuk peran remote dan proyek baru di AI, legaltech, dan web full stack.' : 'Open to remote roles and new projects in AI, legaltech, and full stack web.'}
       />
 
-      <div className="grid lg:grid-cols-[1fr_1.2fr] gap-10 lg:gap-16 items-start">
-        <dl className="border-t border-glass-border">
+      <div className="max-w-3xl mx-auto">
+        <dl className="grid sm:grid-cols-3 border-y border-glass-border mb-10">
           {rows.map((r) => (
-            <div key={r.label} className="py-5 border-b border-glass-border">
+            <div key={r.label} className="py-5 px-3 text-center border-glass-border [&:not(:first-child)]:border-t sm:[&:not(:first-child)]:border-t-0 sm:[&:not(:first-child)]:border-l">
               <dt className="text-[13px] text-text-dim">{r.label}</dt>
-              <dd className="mt-1 text-[17px] text-text-primary">
+              <dd className="mt-1 text-[15px] text-text-primary break-words">
                 {r.href ? (
                   <a href={r.href} target={r.href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="hover:text-accent transition-colors">
                     {r.value}
@@ -56,7 +56,7 @@ export default function Contact() {
           <input id="c-subject" name="subject" type="text" required className="field" placeholder={id ? 'Subjek' : 'Subject'} />
           <label className="sr-only" htmlFor="c-message">{id ? 'Pesan' : 'Message'}</label>
           <textarea id="c-message" name="message" rows={5} required className="field resize-none" placeholder={id ? 'Ceritakan proyek atau peran yang Anda tawarkan' : 'Tell me about the project or role'} />
-          <button type="submit" className="btn-primary self-start mt-1 cursor-pointer">
+          <button type="submit" className="btn-primary self-center mt-2 cursor-pointer">
             {id ? 'Kirim pesan' : 'Send message'}
           </button>
         </form>

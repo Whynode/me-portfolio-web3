@@ -25,7 +25,7 @@ export default function Experience() {
         subtitle={id ? 'Dari web developer sampai AI engineer dan pemimpin proyek, semuanya di produk yang dipakai orang.' : 'From web developer to AI engineer and project lead, all on products people use.'}
       />
 
-      <ol className="border-t border-glass-border">
+      <ol className="max-w-3xl mx-auto border-t border-glass-border">
         {roles(id).map((r, i) => (
           <motion.li
             key={r.role + r.org}
@@ -33,14 +33,12 @@ export default function Experience() {
             whileInView={{ opacity: 1 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ delay: i * 0.04, duration: 0.5 }}
-            className="grid md:grid-cols-[180px_1fr_1.2fr] gap-x-8 gap-y-1.5 py-6 border-b border-glass-border"
+            className="py-7 text-center border-b border-glass-border"
           >
-            <p className="text-[13px] text-text-dim tabular-nums md:pt-1">{r.period}</p>
-            <div>
-              <h3 className="text-[17px] font-medium text-text-primary">{r.role}</h3>
-              <p className="text-[14px] text-text-muted">{r.org}</p>
-            </div>
-            <p className="text-[15px] text-text-muted leading-relaxed">{r.desc}</p>
+            <p className="text-[13px] text-text-dim tabular-nums">{r.period}</p>
+            <h3 className="mt-1.5 text-[19px] font-medium text-text-primary">{r.role}</h3>
+            <p className="text-[14px] text-text-muted">{r.org}</p>
+            <p className="mt-3 text-[15px] text-text-muted leading-relaxed max-w-xl mx-auto">{r.desc}</p>
           </motion.li>
         ))}
       </ol>

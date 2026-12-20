@@ -188,13 +188,13 @@ export default function ProjectDetail() {
           <span aria-hidden>←</span> {isId ? 'Kembali ke proyek' : 'Back to projects'}
         </Link>
 
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-10 max-w-3xl">
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-10 max-w-3xl mx-auto text-center">
           <p className="eyebrow">{project.category}</p>
           <h1 className="text-4xl md:text-6xl font-medium text-text-primary tracking-[-0.035em] leading-[1.05]">{project.title}</h1>
           <p className="mt-6 text-lg text-text-muted leading-relaxed">{project.overview}</p>
         </motion.div>
 
-        <dl className="glass-card mt-10 grid grid-cols-1 sm:grid-cols-3 overflow-hidden">
+        <dl className="glass-card mt-10 grid grid-cols-1 sm:grid-cols-3 overflow-hidden text-center">
           <div className="p-6">
             <dt className="text-[13px] text-text-dim">{isId ? 'Peran' : 'Role'}</dt>
             <dd className="mt-2 text-[16px] text-text-primary">{project.role}</dd>
@@ -203,7 +203,7 @@ export default function ProjectDetail() {
             <dt className="text-[13px] text-text-dim">{isId ? 'Periode' : 'Period'}</dt>
             <dd className="mt-2 text-[16px] text-text-primary">{project.date}</dd>
           </div>
-          <div className="p-6 border-t sm:border-t-0 sm:border-l border-glass-border flex items-center">
+          <div className="p-6 border-t sm:border-t-0 sm:border-l border-glass-border flex items-center justify-center">
             <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
               {isId ? 'Kunjungi situs' : 'Visit site'} <span aria-hidden>↗</span>
             </a>

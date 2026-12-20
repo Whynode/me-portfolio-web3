@@ -15,7 +15,7 @@ export default function Footer() {
 
   return (
     <footer className="rail-section !py-10">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+      <div className="flex flex-col items-center gap-4 text-center">
         <p className="text-[13px] text-text-dim">
           &copy; {currentYear} Arya Suhendra. {lang === 'id' ? 'Seluruh hak cipta dilindungi.' : 'All rights reserved.'}
         </p>

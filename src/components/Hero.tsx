@@ -22,21 +22,22 @@ export default function Hero() {
 
   return (
     <section id="home" className="relative px-6 md:px-12 pt-32 pb-20 lg:pt-40 lg:pb-28">
-      <div className="grid lg:grid-cols-[1.3fr_1fr] gap-14 lg:gap-16 items-center">
+      <div className="grid lg:grid-cols-[1fr_340px] gap-14 lg:gap-16 items-center">
         <div>
           <motion.p {...rise(0.1)} className="eyebrow">
             Arya Suhendra
           </motion.p>
 
-          <motion.h1 {...rise(0.18)} className="text-[42px] md:text-6xl lg:text-[64px] font-medium text-text-primary leading-[1.05] tracking-[-0.035em]">
-            {id ? 'Membangun produk AI ' : 'Building AI products '}
-            <span className="text-text-dim">{id ? 'yang benar benar dipakai.' : 'people actually use.'}</span>
+          {/* Two lines on tablet and up: each half is its own block. */}
+          <motion.h1 {...rise(0.18)} className="text-[40px] md:text-[52px] lg:text-[56px] font-medium text-text-primary leading-[1.08] tracking-[-0.035em]">
+            <span className="md:block md:whitespace-nowrap">{id ? 'Membangun produk AI ' : 'Building AI products '}</span>
+            <span className="md:block md:whitespace-nowrap text-text-dim">{id ? 'yang dipakai orang.' : 'people actually use.'}</span>
           </motion.h1>
 
-          <motion.p {...rise(0.28)} className="mt-6 text-lg text-text-muted leading-relaxed max-w-xl">
+          <motion.p {...rise(0.28)} className="mt-6 text-[17px] text-text-muted leading-relaxed max-w-[600px]">
             {id
-              ? 'AI Engineer, Full Stack Developer, dan Technical Project Manager. Saya membangun produk AI untuk riset hukum, media hukum, uji tuntas perusahaan, dan karier, dari ide sampai dipakai pengguna.'
-              : 'AI Engineer, Full Stack Developer, and Technical Project Manager. I build AI products for legal research, legal media, corporate due diligence, and careers, from the first idea to real users.'}
+              ? 'AI Engineer, Full Stack Developer, dan Technical Project Manager yang membangun produk AI untuk hukum dan karier, dari ide sampai dipakai.'
+              : 'AI Engineer, Full Stack Developer, and Technical Project Manager building AI products for law and careers, from idea to real use.'}
           </motion.p>
 
           <motion.div {...rise(0.38)} className="mt-9 flex flex-wrap gap-3">
@@ -47,6 +48,16 @@ export default function Hero() {
               {id ? 'Unduh CV' : 'Download CV'}
             </a>
           </motion.div>
+
+          {/* Plain figures, like the first version. */}
+          <motion.dl {...rise(0.48)} className="mt-12 pt-7 border-t border-glass-border flex flex-wrap gap-x-10 gap-y-5">
+            {stats.map((s) => (
+              <div key={s.label} className="flex flex-col-reverse">
+                <dt className="mt-1 text-[13px] text-text-muted">{s.label}</dt>
+                <dd className="text-3xl md:text-[34px] font-medium text-text-primary tracking-tight">{s.num}</dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
 
         <motion.div
@@ -69,15 +80,6 @@ export default function Hero() {
         </motion.div>
       </div>
 
-      {/* Stats in one ruled panel, the InfoLoker way. */}
-      <motion.dl {...rise(0.5)} className="glass-card mt-20 grid grid-cols-1 sm:grid-cols-3 overflow-hidden">
-        {stats.map((s, i) => (
-          <div key={s.label} className={`px-7 py-7 ${i > 0 ? 'border-t sm:border-t-0 sm:border-l border-glass-border' : ''}`}>
-            <dt className="text-[13px] text-text-muted">{s.label}</dt>
-            <dd className="mt-6 text-4xl md:text-5xl font-medium text-text-primary tracking-tight">{s.num}</dd>
-          </div>
-        ))}
-      </motion.dl>
     </section>
   );
 }

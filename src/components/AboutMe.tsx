@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { useLanguage } from './Navbar';
 
 const facts = (id: boolean) => [
-  { label: id ? 'Berbasis di' : 'Based in', value: 'Indramayu, Indonesia' },
+  { label: id ? 'Berbasis di' : 'Based in', value: 'Jawa Barat, Indonesia' },
   { label: id ? 'Cara kerja' : 'Work style', value: id ? 'Remote' : 'Remote' },
   { label: id ? 'Fokus' : 'Focus', value: 'LLM, RAG, AI Automation' },
   { label: id ? 'Pendidikan' : 'Education', value: id ? 'SMK Telematika, TKJ 2026' : 'SMK Telematika, Networking 2026' },
@@ -22,14 +22,14 @@ export default function AboutMe() {
 
   return (
     <section id="about" className="rail-section">
-      <p className="eyebrow">{id ? 'Tentang saya' : 'About me'}</p>
+      <p className="eyebrow text-center">{id ? 'Tentang saya' : 'About me'}</p>
 
       <motion.p
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-        className="text-[28px] md:text-[40px] lg:text-[46px] leading-[1.18] font-medium tracking-[-0.03em] text-text-primary max-w-5xl"
+        className="text-[28px] md:text-[40px] lg:text-[46px] leading-[1.18] font-medium tracking-[-0.03em] text-text-primary max-w-5xl mx-auto text-center"
       >
         {id ? (
           <>Saya membangun produk AI untuk dunia hukum dan karier. <span className="text-text-dim">Asisten riset di atas 880.000+ dokumen resmi, portal berita hukum dengan asisten JO.AI, sistem uji tuntas perusahaan, dan platform karier dengan 12.000+ lowongan.</span> Saya menulis kodenya, merancang sistemnya, dan memimpin timnya sampai produk itu benar benar dipakai.</>
@@ -40,7 +40,7 @@ export default function AboutMe() {
 
       <dl className="mt-16 grid grid-cols-2 lg:grid-cols-4 border-t border-glass-border">
         {facts(id).map((f, i) => (
-          <div key={f.label} className={`py-6 pr-6 border-b border-glass-border ${i % 2 === 1 ? 'pl-6 border-l' : ''} ${i === 2 ? 'lg:pl-6 lg:border-l' : ''} ${i === 3 ? 'lg:border-l' : ''}`}>
+          <div key={f.label} className={`py-6 px-4 text-center border-b border-glass-border ${i % 2 === 1 ? 'border-l' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
             <dt className="text-[13px] text-text-dim">{f.label}</dt>
             <dd className="mt-1.5 text-[16px] text-text-primary">{f.value}</dd>
           </div>
