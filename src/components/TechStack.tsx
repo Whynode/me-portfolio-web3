@@ -10,7 +10,7 @@ const techCategories = (lang: string) => [
         <path strokeLinecap="round" strokeLinejoin="round" d="M17.25 6.75L22.5 12l-5.25 5.25m-10.5 0L1.5 12l5.25-5.25m7.5-3l-4.5 16.5" />
       </svg>
     ),
-    skills: ["TypeScript", "JavaScript", "Python", "PHP", "React.js", "Next.js", "Tailwind CSS", "Bootstrap"]
+    skills: ["TypeScript", "JavaScript", "Python", "PHP", "React.js", "Next.js", "Node.js", "Tailwind CSS"]
   },
   {
     title: lang === 'id' ? 'Arsitektur AI & Tools' : 'AI Architecture & Tools',
@@ -19,7 +19,7 @@ const techCategories = (lang: string) => [
         <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 01-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 014.5 0m0 0v5.714c0 .597.237 1.17.659 1.591L19.8 15.3M14.25 3.104c.251.023.501.05.75.082M19.8 15.3l-1.57.393A9.065 9.065 0 0112 15a9.065 9.065 0 00-6.23.693L5 14.5m14.8.8l1.402 1.402c1.232 1.232.65 3.318-1.067 3.611A48.309 48.309 0 0112 21c-2.773 0-5.491-.235-8.135-.687-1.718-.293-2.3-2.379-1.067-3.61L5 14.5" />
       </svg>
     ),
-    skills: ["Prompt Engineering", "TensorFlow", "Scikit-Learn", "Figma (UI/UX)", "Machine Learning"]
+    skills: ["LLM", "RAG", "Agentic AI", "Claude Code", "n8n", "Prompt Engineering", "Vector Search", "Figma (UI/UX)"]
   },
   {
     title: lang === 'id' ? 'Sistem Eksekusi (DevOps)' : 'Execution Systems (DevOps)',
@@ -28,7 +28,7 @@ const techCategories = (lang: string) => [
         <path strokeLinecap="round" strokeLinejoin="round" d="M5.25 14.25h13.5m-13.5 0a3 3 0 01-3-3m3 3a3 3 0 100 6h13.5a3 3 0 100-6m-16.5-3a3 3 0 013-3h13.5a3 3 0 013 3m-19.5 0a4.5 4.5 0 01.9-2.7L5.737 5.1a3 3 0 012.7-1.35h7.126c1.06 0 2.08.264 3.008.702l8.795 5.148a4.5 4.5 0 01.9 2.7m0 0a3 3 0 01-.9 2.7L16.5 21.9a3 3 0 01-2.7.9H6.309a3 3 0 01-2.7-.9L.9 17.3a4.5 4.5 0 01.9-2.7" />
       </svg>
     ),
-    skills: ["Git & GitHub Workflow", "Vercel Deployment", "PostgreSQL", "Supabase"]
+    skills: ["Git & GitHub", "Vercel", "PostgreSQL", "Supabase", "Docker", "Linux VPS", "GitHub Actions"]
   }
 ];
 

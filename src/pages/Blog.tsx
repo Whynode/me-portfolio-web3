@@ -179,7 +179,7 @@ const languagesData: BlogItem[] = [
     subtitle: 'PHP Ecosystem',
     icon: 'https://cdn.simpleicons.org/laravel/FF2D20',
     color: '#FF2D20',
-    overview: 'Laravel adalah framework PHP yang paling populer, menyediakan ekosistem lengkap untuk membangun web applications — dari authentication hingga queue processing, semuanya tersedia out-of-the-box.',
+    overview: 'Laravel adalah framework PHP yang paling populer, menyediakan ekosistem lengkap untuk membangun web applications, dari authentication hingga queue processing, semuanya tersedia out-of-the-box.',
     keyFeatures: [
       'Eloquent ORM untuk database abstraction',
       'Blade templating engine',

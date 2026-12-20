@@ -3,18 +3,19 @@ import { motion, useInView } from 'framer-motion';
 import { useLanguage } from './Navbar';
 
 const timeline = (lang: string) => [
-  { year: '2021', title: lang === 'id' ? 'Memulai Coding' : 'Started Coding', description: lang === 'id' ? 'Mendalami HTML, CSS, JavaScript dan dasar-dasar pemrograman web.' : 'Deepening HTML, CSS, JavaScript and web programming fundamentals.' },
-  { year: '2022', title: lang === 'id' ? 'Frontend Developer' : 'Frontend Developer', description: lang === 'id' ? 'Menguasai React, Tailwind CSS, dan membangun proyek-proyek klien pertama.' : 'Mastering React, Tailwind CSS, and building first client projects.' },
-  { year: '2023', title: lang === 'id' ? 'Full-Stack & UI/UX' : 'Full-Stack & UI/UX', description: lang === 'id' ? 'Ekspansi ke backend (Node.js, PostgreSQL) dan sertifikasi Google UI/UX.' : 'Expanding to backend (Node.js, PostgreSQL) and Google UI/UX certification.' },
-  { year: '2024', title: lang === 'id' ? 'AI & Machine Learning' : 'AI & Machine Learning', description: lang === 'id' ? 'Mendalami TensorFlow, prompt engineering, dan integrasi AI ke produk digital.' : 'Deepening TensorFlow, prompt engineering, and AI integration into digital products.' },
-  { year: '2025', title: lang === 'id' ? 'Web3 & Blockchain' : 'Web3 & Blockchain', description: lang === 'id' ? 'Merancang antarmuka DeFi, NFT marketplace, dan smart contract analytics.' : 'Designing DeFi interfaces, NFT marketplace, and smart contract analytics.' },
+  { year: '2026', title: 'AI Engineer · JagaHukum', description: lang === 'id' ? 'Membangun asisten riset hukum berbasis RAG di atas 880.000+ dokumen resmi dengan waktu jawab di bawah 500 ms.' : 'Building a RAG legal research assistant over 880,000+ official documents with answers in under 500 ms.' },
+  { year: '2026', title: 'Full Stack Developer · InfoLoker', description: lang === 'id' ? 'Membangun platform karier dengan 12.000+ lowongan terverifikasi, CV ramah ATS, dan latihan wawancara berbasis AI.' : 'Building a career platform with 12,000+ verified job listings, ATS friendly CVs, and AI interview practice.' },
+  { year: '2026', title: 'Technical Project Manager · Corplex', description: lang === 'id' ? 'Memimpin pengembangan sistem uji tuntas hukum perusahaan yang menilai 8 aspek dengan isolasi data 4 lapis.' : 'Leading a corporate legal due diligence system that scores 8 aspects with 4 layer data isolation.' },
+  { year: '2026', title: 'Project Manager · Juncto Media', description: lang === 'id' ? 'Mengelola 10+ proyek digital bersama tim 5 orang dengan sekitar 90% proyek selesai tepat waktu.' : 'Managing 10+ digital projects with a team of 5, delivering about 90% of them on time.' },
+  { year: '2026', title: 'Novexia · Ferryshop · FlyRank', description: lang === 'id' ? 'Mengembangkan 6 aplikasi web, sistem toko dengan 500+ produk, dan riset SEO untuk 750+ kata kunci.' : 'Built 6 web apps, a store system with 500+ products, and SEO research covering 750+ keywords.' },
+  { year: '2025', title: 'BKPSDM Indramayu', description: lang === 'id' ? 'Mendigitalkan 300+ dokumen kepegawaian di 3 bidang dan menghemat sekitar 20 jam kerja per bulan.' : 'Digitized 300+ staff documents across 3 divisions, saving about 20 work hours per month.' },
 ];
 
 const values = (lang: string) => [
-  { icon: '🎯', title: lang === 'id' ? 'Presisi' : 'Precision', desc: lang === 'id' ? 'Detail-oriented dalam setiap pixel dan baris kode.' : 'Detail-oriented in every pixel and line of code.' },
-  { icon: '⚡', title: lang === 'id' ? 'Performa' : 'Performance', desc: lang === 'id' ? 'Mengoptimalkan kecepatan dan efisiensi di setiap layer.' : 'Optimizing speed and efficiency at every layer.' },
-  { icon: '🔬', title: lang === 'id' ? 'Riset' : 'Research', desc: lang === 'id' ? 'Berbasis data dan tren teknologi terkini.' : 'Data-driven and latest technology trends.' },
-  { icon: '🤝', title: lang === 'id' ? 'Kolaborasi' : 'Collaboration', desc: lang === 'id' ? 'Komunikasi jelas dan workflow terstruktur.' : 'Clear communication and structured workflow.' },
+  { icon: '🎯', title: lang === 'id' ? 'Dampak Terukur' : 'Measurable Impact', desc: lang === 'id' ? 'Setiap fitur diukur dari waktu yang dihemat dan pengguna yang terbantu.' : 'Every feature is measured by time saved and users helped.' },
+  { icon: '⚡', title: lang === 'id' ? 'Cepat Rilis' : 'Ship Fast', desc: lang === 'id' ? 'Dari ide ke produk yang dipakai, dengan alur AI dan otomasi.' : 'From idea to a product in use, powered by AI and automation.' },
+  { icon: '🔬', title: lang === 'id' ? 'Akurat & Bersumber' : 'Accurate & Sourced', desc: lang === 'id' ? 'Jawaban AI harus bisa dicek ke sumber aslinya.' : 'AI answers must be traceable to their original source.' },
+  { icon: '🤝', title: lang === 'id' ? 'Memimpin Tim' : 'Team Leadership', desc: lang === 'id' ? 'Menjembatani klien, desainer, dan engineer dalam satu alur kerja.' : 'Bridging clients, designers, and engineers in one workflow.' },
 ];
 
 export default function AboutMe() {
@@ -42,7 +43,7 @@ export default function AboutMe() {
             {lang === 'id' ? 'Tentang' : 'About'} <span className="text-gradient">{lang === 'id' ? 'Saya' : 'Me'}</span>
           </h2>
           <p className="text-text-muted max-w-lg mx-auto text-sm">
-            {lang === 'id' ? 'Developer yang terus berkembang — memadukan logika teknis dengan kreativitas visual.' : 'A continuously growing developer — blending technical logic with visual creativity.'}
+            {lang === 'id' ? 'Engineer yang membangun produk AI dan memimpin timnya sampai produk itu dipakai orang.' : 'An engineer who builds AI products and leads the team until people actually use them.'}
           </p>
         </motion.div>
 
@@ -139,7 +140,7 @@ export default function AboutMe() {
               className="mt-6 glass-card p-5 rounded-xl"
             >
               <p className="text-xs text-text-muted leading-relaxed">
-                <span className="text-text-primary font-medium">{lang === 'id' ? 'Berbasis di Indonesia' : 'Based in Indonesia'}</span> — {lang === 'id' ? 'berpengalaman remote collaboration dengan tim global. Fokus utama pada' : 'experienced in remote collaboration with global teams. Main focus on'} <span className="text-accent">React ecosystem</span>, <span className="text-accent">Machine Learning</span>, {lang === 'id' ? 'dan' : 'and'} <span className="text-accent">Web3</span>.
+                <span className="text-text-primary font-medium">{lang === 'id' ? 'Berbasis di Indramayu, Indonesia' : 'Based in Indramayu, Indonesia'}</span>, {lang === 'id' ? 'terbiasa bekerja remote. Fokus utama pada' : 'used to working remotely. Main focus on'} <span className="text-accent">LLM & RAG</span>, <span className="text-accent">AI Automation</span>, {lang === 'id' ? 'dan' : 'and'} <span className="text-accent">Full Stack Web</span>.
               </p>
             </motion.div>
           </div>

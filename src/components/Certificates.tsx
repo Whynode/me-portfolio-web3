@@ -3,7 +3,6 @@ import { motion, AnimatePresence, useInView } from 'framer-motion';
 import { useLanguage } from './Navbar';
 
 // Import actual certificate images
-import iqImage from '../assets/images/cer-image/IQper.jpg';
 import mtcnaImage from '../assets/images/cer-image/MTCNA.jpg';
 import aiBasicImage from '../assets/images/cer-image/Belajar Dasar AI.jpg';
 import cloudAwsImage from '../assets/images/cer-image/Belajar Dasar Cloud dan Gen AI di AWS.jpg';
@@ -25,16 +24,6 @@ interface Certificate {
 
 const certificates: Certificate[] = [
   {
-    id: 1,
-    title: "IQ Assessment Certificate",
-    issuer: "by IQper.com",
-    date: "2026",
-    category: "COGNITIVE",
-    image: iqImage,
-    description: "Achieved a score of 102. Demonstrates strong foundational logical reasoning and cognitive problem-solving capabilities.",
-    isFeatured: true,
-  },
-  {
     id: 2,
     title: "MikroTik Certified Network Associate",
     issuer: "by MikroTik",
@@ -52,6 +41,7 @@ const certificates: Certificate[] = [
     category: "AI",
     image: aiBasicImage,
     description: "Fundamental AI, machine learning, and deep learning concepts mastered through Dicoding's Google Cloud partner program.",
+    isFeatured: true,
   },
   {
     id: 4,
@@ -127,7 +117,7 @@ export default function Certificates() {
           </h2>
         </motion.div>
 
-        {/* Featured Certificates - IQ & MTCNA with special frames and normalized height */}
+        {/* Featured Certificates with special frames and normalized height */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -135,7 +125,7 @@ export default function Certificates() {
           transition={{ duration: 0.6 }}
           className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-16"
         >
-          {/* IQ Assessment Certificate - Portrait */}
+          {/* Featured certificate 1 */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -177,7 +167,7 @@ export default function Certificates() {
             </div>
           </motion.div>
 
-          {/* MTCNA Certificate - Landscape */}
+          {/* Featured certificate 2 */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}

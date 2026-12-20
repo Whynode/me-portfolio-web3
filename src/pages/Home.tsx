@@ -12,10 +12,10 @@ import Footer from '../components/Footer';
 // Animated marquee ticker
 function TechTicker() {
   const items = [
-    'React', 'TypeScript', 'Next.js', 'Python', 'TensorFlow', 'Node.js', 
-    'PostgreSQL', 'Figma', 'Tailwind CSS', 'Docker', 'Git', 'Web3.js',
-    'React', 'TypeScript', 'Next.js', 'Python', 'TensorFlow', 'Node.js', 
-    'PostgreSQL', 'Figma', 'Tailwind CSS', 'Docker', 'Git', 'Web3.js',
+    'Claude Code', 'RAG', 'n8n', 'Next.js', 'TypeScript', 'Python',
+    'PostgreSQL', 'Supabase', 'Tailwind CSS', 'Docker', 'Git', 'LLM',
+    'Claude Code', 'RAG', 'n8n', 'Next.js', 'TypeScript', 'Python',
+    'PostgreSQL', 'Supabase', 'Tailwind CSS', 'Docker', 'Git', 'LLM',
   ];
 
   return (

@@ -59,9 +59,9 @@ export default function Hero() {
   const statsRef = useRef(null);
   const isStatsInView = useInView(statsRef, { once: true });
 
-  const count1 = useCounter('2', 1500, isStatsInView);
-  const count2 = useCounter('5', 2000, isStatsInView);
-  const count3 = useCounter('8', 1800, isStatsInView);
+  const count1 = useCounter('880', 1800, isStatsInView);
+  const count2 = useCounter('12', 1600, isStatsInView);
+  const count3 = useCounter('4', 1200, isStatsInView);
 
   return (
     <section id="home" className="relative pt-32 pb-20 lg:pt-44 lg:pb-28 overflow-hidden min-h-screen flex items-center">
@@ -95,17 +95,21 @@ export default function Hero() {
             transition={{ delay: 0.2, duration: 0.7, ease: 'easeOut' }}
             className="text-4xl md:text-5xl lg:text-[3.5rem] font-extrabold text-text-primary mb-5 tracking-tight leading-[1.1]"
           >
-            Merancang{' '}
-            <span className="text-gradient">Realitas Digital.</span>
+            {lang === 'id' ? 'Membangun' : 'Building'}{' '}
+            <span className="text-gradient">{lang === 'id' ? 'Produk AI yang Dipakai.' : 'AI Products People Use.'}</span>
           </motion.h1>
 
-          <motion.p 
+          <motion.p
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.5, duration: 0.6 }}
             className="text-sm md:text-base text-text-muted mb-8 leading-relaxed max-w-md"
           >
-            Saya <span className="text-text-primary font-medium">Arya Suhendra</span> — Full-Stack Developer & Machine Learning Enthusiast. Membangun ekosistem web berkinerja tinggi dengan estetika futuristik.
+            {lang === 'id' ? (
+              <>Saya <span className="text-text-primary font-medium">Arya Suhendra</span>, AI Engineer, Full Stack Developer, dan Technical Project Manager. Saya membangun produk AI untuk riset hukum, uji tuntas perusahaan, dan karier, dari ide sampai dipakai pengguna.</>
+            ) : (
+              <>I am <span className="text-text-primary font-medium">Arya Suhendra</span>, an AI Engineer, Full Stack Developer, and Technical Project Manager. I build AI products for legal research, corporate due diligence, and careers, from the first idea to real users.</>
+            )}
           </motion.p>
 
           {/* CTA Buttons */}
@@ -119,7 +123,7 @@ export default function Hero() {
               href="#portfolio"
               className="px-6 py-3 rounded-full bg-accent text-bg-primary font-semibold text-sm hover:shadow-glow-strong transition-all duration-500 inline-flex items-center gap-2"
             >
-              Eksplorasi Portofolio
+              {lang === 'id' ? 'Lihat Proyek' : 'View Projects'}
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
               </svg>
@@ -129,7 +133,7 @@ export default function Hero() {
               download={true}
               className="px-6 py-3 rounded-full bg-glass-bg border border-glass-border text-text-primary font-semibold text-sm hover:border-accent/30 hover:bg-accent/5 transition-all duration-500 backdrop-blur-xl inline-flex items-center gap-2"
             >
-              Unduh CV
+              {lang === 'id' ? 'Unduh CV' : 'Download CV'}
               <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
               </svg>
@@ -145,9 +149,9 @@ export default function Hero() {
             className="flex gap-8 mt-12 pt-6 border-t border-glass-border"
           >
             {[
-              { num: count1, suffix: '+', label: lang === 'id' ? 'Tahun Pengalaman' : 'Years Experience' },
-              { num: count2, suffix: '+', label: lang === 'id' ? 'Project Selesai' : 'Projects Completed' },
-              { num: count3, suffix: '', label: lang === 'id' ? 'Sertifikasi' : 'Certifications' }
+              { num: count1, suffix: 'K+', label: lang === 'id' ? 'Dokumen Hukum Terindeks' : 'Legal Documents Indexed' },
+              { num: count2, suffix: 'K+', label: lang === 'id' ? 'Lowongan Aktif' : 'Active Job Listings' },
+              { num: count3, suffix: '', label: lang === 'id' ? 'Produk AI Dibangun' : 'AI Products Built' }
             ].map((stat, i) => (
               <div key={i} className="group">
                 <div className="text-2xl md:text-3xl font-extrabold text-text-primary group-hover:text-gradient transition-all duration-300">
@@ -190,8 +194,8 @@ export default function Hero() {
                   <div className="flex items-center gap-2.5">
                     <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse-glow"></div>
                     <div>
-                      <div className="text-text-primary font-semibold text-xs">Full-Stack Developer</div>
-                      <div className="text-text-muted text-[10px]">Machine Learning Enthusiast</div>
+                      <div className="text-text-primary font-semibold text-xs">AI Engineer</div>
+                      <div className="text-text-muted text-[10px]">Full Stack Developer | Technical Project Manager</div>
                     </div>
                   </div>
                 </motion.div>
