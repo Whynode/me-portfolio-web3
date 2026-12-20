@@ -14,19 +14,25 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="rail-section !py-10">
-      <div className="flex flex-col items-center gap-4 text-center">
-        <p className="text-[13px] text-text-dim">
-          &copy; {currentYear} Arya Suhendra. {lang === 'id' ? 'Seluruh hak cipta dilindungi.' : 'All rights reserved.'}
-        </p>
-        <div className="flex gap-1">
+    <footer className="rail-section !pt-16 !pb-10">
+      <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-10">
+        <div className="text-center md:text-left">
+          <a href="#home" className="text-xl font-semibold text-text-primary tracking-tight block mb-1.5">
+            ARYA<span className="text-accent">.</span>
+          </a>
+          <p className="text-[14px] text-text-muted">
+            {lang === 'id' ? 'AI Engineer, Full Stack Developer, dan Technical Project Manager.' : 'AI Engineer, Full Stack Developer, and Technical Project Manager.'}
+          </p>
+        </div>
+
+        <div className="flex gap-2.5">
           {socialLinks.map((social) => (
             <a
               key={social.name}
               href={social.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="w-9 h-9 rounded-full flex items-center justify-center text-text-muted hover:text-text-primary transition-colors"
+              className="tile !w-10 !h-10 !text-text-muted hover:!text-accent transition-colors"
               aria-label={social.name}
             >
               <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24">{social.svg}</svg>
@@ -34,6 +40,12 @@ export default function Footer() {
           ))}
         </div>
       </div>
+
+      <div className="h-px bg-glass-border mb-8" />
+
+      <p className="text-center text-[13px] text-text-dim">
+        &copy; {currentYear} Arya Suhendra. {lang === 'id' ? 'Seluruh hak cipta dilindungi.' : 'All rights reserved.'}
+      </p>
     </footer>
   );
 }

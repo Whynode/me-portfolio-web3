@@ -181,60 +181,70 @@ export default function ProjectDetail() {
     window.scrollTo(0, 0);
   }, [id]);
 
+  const H = ({ children }) => <h2 className="text-[17px] font-medium text-text-primary mb-3">{children}</h2>;
+
+  // Layout of the first version: header, wide image, then a 2 plus 1 column body.
   return (
     <>
       <section className="relative px-6 md:px-12 pt-28 pb-16">
         <Link to="/#portfolio" className="inline-flex items-center gap-2 text-[14px] text-text-muted hover:text-text-primary transition-colors">
-          <span aria-hidden>←</span> {isId ? 'Kembali ke proyek' : 'Back to projects'}
+          <span aria-hidden>←</span> {isId ? 'Kembali ke portofolio' : 'Back to portfolio'}
         </Link>
 
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-10 max-w-3xl mx-auto text-center">
+        <motion.header initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-10 mb-10">
           <p className="eyebrow">{project.category}</p>
-          <h1 className="text-4xl md:text-6xl font-medium text-text-primary tracking-[-0.035em] leading-[1.05]">{project.title}</h1>
-          <p className="mt-6 text-lg text-text-muted leading-relaxed">{project.overview}</p>
+          <h1 className="text-4xl md:text-[52px] font-medium text-text-primary tracking-[-0.035em] leading-[1.05]">{project.title}</h1>
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 py-3.5 border-y border-glass-border text-[14px]">
+            <p><span className="text-text-dim">{isId ? 'Peran' : 'Role'}</span> <span className="ml-2 text-text-primary">{project.role}</span></p>
+            <p><span className="text-text-dim">{isId ? 'Periode' : 'Period'}</span> <span className="ml-2 text-text-primary">{project.date}</span></p>
+          </div>
+          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
+            {isId ? 'Kunjungi website' : 'Visit website'} <span aria-hidden>↗</span>
+          </a>
+        </motion.header>
+
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.7 }} className="glass-card p-2 mb-14">
+          <img src={project.image} alt={project.title} className="w-full aspect-video md:aspect-[21/9] object-cover object-top rounded-[13px]" />
         </motion.div>
 
-        <dl className="glass-card mt-10 grid grid-cols-1 sm:grid-cols-3 overflow-hidden text-center">
-          <div className="p-6">
-            <dt className="text-[13px] text-text-dim">{isId ? 'Peran' : 'Role'}</dt>
-            <dd className="mt-2 text-[16px] text-text-primary">{project.role}</dd>
-          </div>
-          <div className="p-6 border-t sm:border-t-0 sm:border-l border-glass-border">
-            <dt className="text-[13px] text-text-dim">{isId ? 'Periode' : 'Period'}</dt>
-            <dd className="mt-2 text-[16px] text-text-primary">{project.date}</dd>
-          </div>
-          <div className="p-6 border-t sm:border-t-0 sm:border-l border-glass-border flex items-center justify-center">
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-              {isId ? 'Kunjungi situs' : 'Visit site'} <span aria-hidden>↗</span>
-            </a>
-          </div>
-        </dl>
-
-        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.7 }} className="glass-card mt-6 p-2.5">
-          <img src={project.image} alt={project.title} className="w-full aspect-[16/10] object-cover object-top rounded-[14px]" />
-        </motion.div>
-      </section>
-
-      <section className="rail-section">
-        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12">
-          <div>
-            <h2 className="text-2xl font-medium text-text-primary">{isId ? 'Fitur utama' : 'Key features'}</h2>
-            <ul className="mt-6 border-t border-glass-border">
-              {project.features.map((f) => (
-                <li key={f} className="py-4 border-b border-glass-border text-[16px] text-text-muted leading-relaxed">{f}</li>
-              ))}
-            </ul>
-          </div>
-          <div className="space-y-10">
+        <div className="grid md:grid-cols-3 gap-10">
+          <div className="md:col-span-2 space-y-10">
             <div>
-              <h2 className="text-2xl font-medium text-text-primary">{isId ? 'Tantangan' : 'Challenge'}</h2>
-              <p className="mt-4 text-[16px] text-text-muted leading-relaxed">{project.challenges}</p>
+              <H>{isId ? 'Tinjauan proyek' : 'Project overview'}</H>
+              <p className="text-[15.5px] text-text-muted leading-relaxed">{project.overview}</p>
             </div>
             <div>
-              <h2 className="text-2xl font-medium text-text-primary">{isId ? 'Teknologi' : 'Technology'}</h2>
-              <p className="mt-4 text-[16px] text-text-muted leading-relaxed">{project.techStack.join(' · ')}</p>
+              <H>{isId ? 'Fitur utama' : 'Key features'}</H>
+              <ul className="space-y-2.5">
+                {project.features.map((f) => (
+                  <li key={f} className="flex items-start gap-3 text-[15px] text-text-muted leading-relaxed">
+                    <span className="mt-[9px] w-1.5 h-1.5 rounded-[2px] bg-accent shrink-0" aria-hidden />
+                    {f}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <H>{isId ? 'Tantangan' : 'Challenge'}</H>
+              <div className="glass-card p-5">
+                <p className="text-[15px] text-text-muted leading-relaxed">{project.challenges}</p>
+              </div>
             </div>
           </div>
+
+          <aside>
+            <div className="glass-card p-5 md:sticky md:top-24">
+              <H>{isId ? 'Teknologi' : 'Technology'}</H>
+              <ul className="space-y-2">
+                {project.techStack.map((t) => (
+                  <li key={t} className="flex items-center gap-2.5 text-[14.5px] text-text-primary">
+                    <span className="w-1.5 h-1.5 rounded-[2px] bg-accent shrink-0" aria-hidden />
+                    {t}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </aside>
         </div>
       </section>
 

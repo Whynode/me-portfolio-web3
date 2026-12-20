@@ -39,8 +39,10 @@ export default function WorkProcess() {
   return (
     <section className="rail-section">
       <SectionHeader
-        eyebrow={id ? 'Cara kerja' : 'How I work'}
-        title={id ? 'Empat langkah, dari ide sampai dipakai.' : 'Four steps, from idea to real use.'}
+        eyebrow="WORKFLOW"
+        title={id ? 'Proses' : 'Work'}
+        accent={id ? 'Kerja' : 'Process'}
+        subtitle={id ? 'Empat langkah dari ide sampai produk dipakai orang.' : 'Four steps from idea to a product people use.'}
       />
 
       <ol className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">

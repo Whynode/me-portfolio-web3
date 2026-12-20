@@ -21,8 +21,8 @@ export default function Hero() {
   ];
 
   return (
-    <section id="home" className="relative px-6 md:px-12 pt-32 pb-20 lg:pt-40 lg:pb-28">
-      <div className="grid lg:grid-cols-[1fr_340px] gap-14 lg:gap-16 items-center">
+    <section id="home" className="relative px-6 md:px-12 pt-32 pb-20 lg:pt-36 lg:pb-24 lg:min-h-[100svh] flex items-center">
+      <div className="w-full grid lg:grid-cols-[1fr_340px] gap-14 lg:gap-16 items-center">
         <div>
           <motion.p {...rise(0.1)} className="eyebrow">
             Arya Suhendra

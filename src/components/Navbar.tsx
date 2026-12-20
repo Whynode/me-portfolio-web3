@@ -87,26 +87,38 @@ export default function Navbar() {
     document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
   };
 
-  const linkClass = (active: boolean) =>
-    `text-[13px] transition-colors duration-200 ${active ? 'text-text-primary' : 'text-text-muted hover:text-text-primary'}`;
+  // First version layout: centered segmented menu with a sliding active marker.
+  const NavItem = ({ active, children }: { active: boolean; children: React.ReactNode }) => (
+    <span className={`relative block px-3.5 py-1.5 text-[13px] rounded-full transition-colors duration-200 ${active ? 'text-text-primary' : 'text-text-muted hover:text-text-primary'}`}>
+      {active && (
+        <motion.span
+          layoutId="navActive"
+          className="absolute inset-0 rounded-full"
+          style={{ background: 'var(--tile)', border: '1px solid var(--line)', boxShadow: 'var(--bevel)' }}
+          transition={{ type: 'spring', bounce: 0.15, duration: 0.5 }}
+        />
+      )}
+      <span className="relative">{children}</span>
+    </span>
+  );
 
   return (
     <>
       <nav className={`fixed w-full z-50 top-0 transition-[background,border-color] duration-300 border-b ${
         isScrolled || isMobileOpen ? 'glass-strong border-glass-border' : 'bg-transparent border-transparent'
       }`}>
-        <div className="max-w-6xl mx-auto px-6 h-14 flex justify-between items-center">
-          <Link to="/" className="text-[15px] font-semibold text-text-primary tracking-tight">
-            Arya Suhendra
+        <div className="max-w-6xl mx-auto px-6 h-16 flex justify-between items-center">
+          <Link to="/" className="text-lg font-semibold text-text-primary tracking-tight">
+            ARYA<span className="text-accent">.</span>
           </Link>
 
-          <div className="hidden lg:flex items-center gap-7">
+          <div className="hidden lg:flex items-center p-1 glass-card !rounded-full">
             {navLinks.map((link) => (
-              <button key={link.id} onClick={() => handleNavClick(link.id)} className={`${linkClass(isHomePage && activeSection === link.id)} cursor-pointer`}>
-                {link.name}
+              <button key={link.id} onClick={() => handleNavClick(link.id)} className="cursor-pointer">
+                <NavItem active={isHomePage && activeSection === link.id}>{link.name}</NavItem>
               </button>
             ))}
-            <Link to="/blog" className={linkClass(location.pathname === '/blog')}>Blog</Link>
+            <Link to="/blog"><NavItem active={location.pathname === '/blog'}>Blog</NavItem></Link>
           </div>
 
           <div className="flex items-center gap-1">
@@ -118,6 +130,11 @@ export default function Navbar() {
               {lang === 'id' ? 'EN' : 'ID'}
             </button>
             <ThemeToggle />
+            <span className="hidden xl:block ml-2">
+              <button onClick={() => handleNavClick('contact')} className="btn-primary !px-5 !py-2 cursor-pointer">
+                {lang === 'id' ? 'Hubungi Saya' : 'Contact Me'}
+              </button>
+            </span>
             <button
               onClick={() => setIsMobileOpen(!isMobileOpen)}
               className="lg:hidden w-9 h-9 flex flex-col justify-center items-center gap-[5px]"

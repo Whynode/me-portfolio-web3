@@ -181,3 +181,10 @@
   }
   .field:focus { border-color: var(--accent); }
 }
+
+/* Tech ticker from the first version. Transform only, so it stays on the GPU. */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee { animation: marquee 40s linear infinite; }

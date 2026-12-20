@@ -53,28 +53,23 @@ const projects = (id) => [
   },
 ];
 
-function ProjectCard({ project, featured }) {
+// Card layout from the first version: image on top, then title, summary and stack.
+function ProjectCard({ project }) {
   return (
-    <Link
-      to={`/project/${project.slug}`}
-      className={`glass-card-interactive group block p-2.5 ${featured ? 'md:grid md:grid-cols-[1.4fr_1fr] md:items-center' : ''}`}
-    >
-      <div className="overflow-hidden rounded-[14px] bg-bg-elevated aspect-[16/10]">
+    <Link to={`/project/${project.slug}`} className="glass-card-interactive group flex flex-col h-full p-2">
+      <div className="h-48 overflow-hidden rounded-[13px] bg-bg-elevated">
         <img
           src={project.image}
           alt={project.title}
           loading="lazy"
-          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+          className="w-full h-full object-cover object-top transition-transform duration-700 ease-out group-hover:scale-[1.04]"
         />
       </div>
-      <div className={featured ? 'p-5 md:p-10' : 'p-5 pt-6'}>
+      <div className="flex flex-col flex-1 p-4 pt-5">
         <p className="text-[12px] text-text-dim">{project.category}</p>
-        <h3 className={`mt-1 font-medium text-text-primary ${featured ? 'text-3xl' : 'text-xl'}`}>{project.title}</h3>
-        <p className="mt-3 text-[15px] text-text-muted leading-relaxed">{project.description}</p>
-        <p className="mt-4 text-[13px] text-text-dim">{project.tech.join(' · ')}</p>
-        <p className="mt-5 text-[14px] font-medium text-accent">
-          Detail <span className="inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
-        </p>
+        <h3 className="mt-0.5 text-[18px] font-medium text-text-primary group-hover:text-accent transition-colors">{project.title}</h3>
+        <p className="mt-2 text-[14px] text-text-muted leading-relaxed line-clamp-3">{project.description}</p>
+        <p className="mt-auto pt-4 text-[12.5px] text-text-dim">{project.tech.join(' · ')}</p>
       </div>
     </Link>
   );
@@ -83,28 +78,29 @@ function ProjectCard({ project, featured }) {
 export default function Portfolio() {
   const { lang } = useLanguage();
   const id = lang === 'id';
-  const [first, ...rest] = projects(id);
 
   return (
     <section id="portfolio" className="rail-section">
       <SectionHeader
-        eyebrow={id ? 'Proyek' : 'Projects'}
-        title={id ? 'Produk yang sudah dipakai orang.' : 'Products people already use.'}
+        eyebrow="SELECTED WORK"
+        title={id ? 'Karya &' : 'Portfolio &'}
+        accent={id ? 'Portofolio' : 'Works'}
         subtitle={id ? 'Lima produk yang saya bangun dan pimpin, semuanya bisa dicoba langsung.' : 'Five products I have built and led, all of them live.'}
       />
 
-      <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.6 }}
-        className="space-y-5"
-      >
-        <ProjectCard project={first} featured />
-        <div className="grid md:grid-cols-2 gap-5">
-          {rest.map((p) => <ProjectCard key={p.slug} project={p} />)}
-        </div>
-      </motion.div>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        {projects(id).map((p, i) => (
+          <motion.div
+            key={p.slug}
+            initial={{ opacity: 0, y: 16 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ delay: (i % 3) * 0.08, duration: 0.5 }}
+          >
+            <ProjectCard project={p} />
+          </motion.div>
+        ))}
+      </div>
     </section>
   );
 }
