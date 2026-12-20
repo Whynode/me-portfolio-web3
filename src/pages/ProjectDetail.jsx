@@ -22,8 +22,8 @@ const projectDatabase = (lang) => {
       role: id ? 'Web Developer, lalu AI Engineer' : 'Web Developer, then AI Engineer',
       image: imgJagaHukum,
       overview: id
-        ? 'JagaHukum adalah asisten riset hukum Indonesia berbasis AI yang dirancang bersama advokat, akademisi hukum, dan notaris. Sistem membaca 880.000+ dokumen hukum resmi yang dipecah menjadi 2,95 juta potongan teks terindeks, lalu menjawab pertanyaan dalam waktu di bawah 500 ms dengan kutipan pasal yang bisa diklik ke sumbernya. Pengguna melaporkan riset yang biasanya 2 jam kini selesai dalam 5 menit.'
-        : 'JagaHukum is an AI legal research assistant for Indonesian law, designed with advocates, legal academics, and notaries. It reads 880,000+ official legal documents split into 2.95 million indexed text chunks and answers in under 500 ms with clickable article citations. Users report research that used to take 2 hours now takes 5 minutes.',
+        ? 'JagaHukum adalah asisten riset hukum Indonesia berbasis AI yang dirancang bersama advokat, akademisi hukum, dan notaris. Sistem membaca 880.000+ dokumen hukum resmi yang dipecah menjadi 2,95 juta potongan teks terindeks, lalu menjawab di bawah 500 ms dengan kutipan pasal yang bisa diklik ke sumbernya. Riset yang biasanya berjam jam kini selesai dalam hitungan menit.'
+        : 'JagaHukum is an AI legal research assistant for Indonesian law, designed together with advocates, legal academics, and notaries. It reads 880,000+ official legal documents split into 2.95 million indexed text chunks, then answers in under 500 ms with article citations that link back to the source. Research that used to take hours is now done in a matter of minutes.',
       techStack: ['LLM', 'RAG', 'Vector Search', 'Agentic AI', 'Claude Code', 'n8n'],
       features: id ? [
         'Tanya jawab hukum dengan kutipan pasal yang bisa diklik ke sumber aslinya',
@@ -52,8 +52,8 @@ const projectDatabase = (lang) => {
       role: 'Project Manager',
       image: imgJuncto,
       overview: id
-        ? 'Juncto Media adalah portal berita dan informasi hukum Indonesia yang menghubungkan fakta, regulasi, dan keadilan dari pusat sampai kabupaten dan kota. Berita disusun dalam 5 rubrik, dilengkapi pencarian regulasi dan putusan, forum hukum, serta asisten JO.AI yang menjawab pertanyaan pasal dan putusan lengkap dengan dasar hukumnya.'
-        : 'Juncto Media is an Indonesian legal news and information portal connecting facts, regulation, and justice from the capital down to regencies and cities. News is organized into 5 desks, with regulation and court ruling search, a legal forum, and the JO.AI assistant that answers questions on articles and rulings with their legal basis.',
+        ? 'Juncto Media adalah portal berita dan informasi hukum Indonesia yang menghubungkan fakta, regulasi, dan keadilan dari pusat sampai kabupaten dan kota. Berita disusun dalam 5 rubrik dan dilengkapi pencarian regulasi dan putusan, forum hukum, langganan Juncto+, serta asisten JO.AI yang menjawab pertanyaan pasal dan putusan lengkap dengan dasar hukumnya.'
+        : 'Juncto Media is an Indonesian legal news and information portal that connects facts, regulation, and justice from the capital down to every regency and city. News is organized into 5 desks, with regulation and court ruling search, a legal forum, the Juncto+ subscription, and the JO.AI assistant that answers questions on articles and rulings with their legal basis.',
       techStack: ['Next.js', 'Cloudflare Pages', 'JO.AI', 'n8n', 'Claude'],
       features: id ? [
         '5 rubrik hukum, Nasional, Daerah, Bisnis, Klinik Hukum, dan Kaidah Hukum',
@@ -82,8 +82,8 @@ const projectDatabase = (lang) => {
       role: 'Full Stack Developer',
       image: imgInfoLoker,
       overview: id
-        ? 'InfoLoker adalah asisten karier untuk lulusan baru. Platform mengumpulkan 12.000+ lowongan aktif dari LinkedIn, JobStreet, Karirhub Kemnaker, Glints, dan halaman karier perusahaan, lalu menandai lowongan bergaji di bawah UMK atau berindikasi penipuan supaya pencari kerja pertama tidak tertipu.'
-        : 'InfoLoker is a career assistant for fresh graduates. It aggregates 12,000+ active jobs from LinkedIn, JobStreet, Karirhub Kemnaker, Glints, and company career pages, then flags listings paying below the regional minimum wage or showing signs of fraud so first time job seekers stay safe.',
+        ? 'InfoLoker adalah asisten karier untuk lulusan baru. Platform mengumpulkan 12.000+ lowongan aktif dari LinkedIn, JobStreet, Karirhub Kemnaker, Glints, dan halaman karier perusahaan, lalu menandai lowongan bergaji di bawah UMK atau berindikasi penipuan. Pengguna juga mendapat CV builder ramah ATS, 35 kelas latihan tes, dan latihan wawancara suara bersama asisten AI.'
+        : 'InfoLoker is a career assistant for fresh graduates. It gathers 12,000+ active jobs from LinkedIn, JobStreet, Karirhub Kemnaker, Glints, and company career pages, then flags listings that pay below the regional minimum wage or show signs of fraud. Users also get an ATS friendly CV builder, 35 practice test classes, and voice interview practice with an AI assistant.',
       techStack: ['Full Stack', 'LLM', 'AI Voice', 'Job Aggregation', 'n8n'],
       features: id ? [
         'Agregasi 12.000+ lowongan dari 5 sumber utama',
@@ -112,8 +112,8 @@ const projectDatabase = (lang) => {
       role: id ? 'Software Engineer, lalu Technical Project Manager' : 'Software Engineer, then Technical Project Manager',
       image: imgCorplex,
       overview: id
-        ? 'Corplex adalah platform uji tuntas hukum berkelanjutan milik Firma MRWP. Perusahaan mengunggah dokumennya, sistem memeriksa silang 8 aspek hukum, menghitung mundur tenggat izin, lalu meneruskan temuan penting ke advokat. Uji tuntas yang biasanya dikerjakan sekali setahun kini berjalan terus menerus.'
-        : 'Corplex is a continuous legal due diligence platform by MRWP law firm. Companies upload their documents, the system cross checks 8 legal aspects, counts down permit deadlines, and escalates key findings to advocates. Due diligence that used to happen once a year now runs continuously.',
+        ? 'Corplex adalah platform uji tuntas hukum berkelanjutan milik Firma MRWP. Perusahaan mengunggah dokumennya, sistem memeriksa silang 8 aspek hukum, menghitung mundur tenggat izin, lalu meneruskan temuan penting ke advokat. Data setiap perusahaan dipisahkan dengan isolasi 4 lapis. Uji tuntas yang biasanya dikerjakan sekali setahun kini berjalan terus menerus setiap hari.'
+        : 'Corplex is a continuous legal due diligence platform by MRWP law firm. Companies upload their documents, the system cross checks 8 legal areas, counts down permit deadlines, and escalates key findings to advocates. Each company\'s data is kept apart with 4 layer isolation. Due diligence that used to happen once a year now runs continuously, every single day.',
       techStack: ['Multi Tenant', 'Row Level Security', 'Signed URL', 'LLM', 'Audit Log'],
       features: id ? [
         'Alur 4 tahap CATAT, TEMUAN, JAGA, dan JAMIN',
@@ -142,8 +142,8 @@ const projectDatabase = (lang) => {
       role: 'Founder & Developer',
       image: imgVico,
       overview: id
-        ? 'VICO adalah generator dokumen kebutuhan produk (PRD) berbasis AI yang mengubah ide menjadi dokumen teknis siap dieksekusi. VICO menghasilkan user story, acceptance criteria, dan arsitektur sistem dalam satu sesi.'
-        : 'VICO is an AI powered Product Requirements Document generator that turns ideas into ready to build technical documents. It produces user stories, acceptance criteria, and system architecture in one session.',
+        ? 'VICO adalah generator dokumen kebutuhan produk berbasis AI yang mengubah ide menjadi dokumen teknis siap dieksekusi. Dalam satu sesi, VICO menyusun user story, acceptance criteria, dan arsitektur sistem, lalu mengekspornya ke Markdown untuk GitHub, Obsidian, atau Notion. Hasilnya terstruktur sehingga mudah dipahami tim engineer maupun LLM untuk mulai membangun.'
+        : 'VICO is an AI powered product requirements generator that turns a raw idea into a technical document ready to build. In a single session it drafts user stories, acceptance criteria, and system architecture, then exports them to Markdown for GitHub, Obsidian, or Notion. The output is structured so both engineers and LLMs can understand it and start building right away.',
       techStack: ['Next.js 14', 'TypeScript', 'Tailwind CSS', 'AI Integration', 'Vercel'],
       features: id ? [
         'Brainstorming berbantuan AI untuk mematangkan konsep',
@@ -193,13 +193,14 @@ export default function ProjectDetail() {
 
         <motion.header initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-10 mb-10">
           <h1 className="text-4xl md:text-[52px] font-medium text-text-primary tracking-[-0.035em] leading-[1.05]">{project.title}</h1>
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 py-3.5 border-y border-glass-border text-[14px]">
+          {/* Role, period and the site button share one ruled row. */}
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 py-3 border-y border-glass-border text-[14px]">
             <p><span className="text-text-dim">{isId ? 'Peran' : 'Role'}</span> <span className="ml-2 text-text-primary">{project.role}</span></p>
             <p><span className="text-text-dim">{isId ? 'Periode' : 'Period'}</span> <span className="ml-2 text-text-primary">{project.date}</span></p>
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2 !px-5 sm:ml-auto">
+              {isId ? 'Kunjungi website' : 'Visit website'} <span aria-hidden>↗</span>
+            </a>
           </div>
-          <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary mt-6">
-            {isId ? 'Kunjungi website' : 'Visit website'} <span aria-hidden>↗</span>
-          </a>
         </motion.header>
 
         <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.7 }} className="glass-card p-2 mb-14">
@@ -210,7 +211,7 @@ export default function ProjectDetail() {
           <div className="md:col-span-2 space-y-10">
             <div>
               <H>{isId ? 'Tinjauan proyek' : 'Project overview'}</H>
-              <p className="text-[15.5px] text-text-muted leading-relaxed">{project.overview}</p>
+              <p className="text-[15.5px] text-text-muted leading-relaxed text-justify">{project.overview}</p>
             </div>
             <div>
               <H>{isId ? 'Fitur utama' : 'Key features'}</H>

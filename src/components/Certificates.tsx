@@ -82,25 +82,30 @@ export default function Certificates() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
-        {rest.map((cert, i) => (
-          <motion.button
-            key={cert.title}
-            initial={{ opacity: 0, y: 16 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ delay: i * 0.06, duration: 0.5 }}
-            onClick={() => setSelected(cert)}
-            className="glass-card-interactive group flex flex-col text-left p-2 cursor-pointer"
-          >
-            <div className="aspect-[4/3] overflow-hidden rounded-[13px] bg-bg-elevated">
-              <img src={cert.image} alt={cert.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
-            </div>
-            <div className="flex flex-col flex-1 p-3.5 pt-4">
-              <h3 className="mb-3 text-[14.5px] font-medium text-text-primary leading-snug line-clamp-2">{cert.title}</h3>
-              <Meta c={cert} />
-            </div>
-          </motion.button>
-        ))}
+        {rest.map((cert, i) => {
+          // A lone card in the last row stretches across it, laid out sideways.
+          const wide = i === rest.length - 1 && rest.length % 4 === 1;
+          return (
+            <motion.button
+              key={cert.title}
+              initial={{ opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: i * 0.06, duration: 0.5 }}
+              onClick={() => setSelected(cert)}
+              className={`glass-card-interactive group flex flex-col text-left p-2 cursor-pointer ${wide ? 'sm:col-span-2 lg:col-span-4 sm:flex-row sm:items-stretch' : ''}`}
+            >
+              <div className={`aspect-[4/3] overflow-hidden rounded-[13px] bg-bg-elevated ${wide ? 'sm:w-[42%] lg:w-[calc(25%-15px)] shrink-0' : ''}`}>
+                <img src={cert.image} alt={cert.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
+              </div>
+              <div className={`flex flex-col flex-1 p-3.5 pt-4 ${wide ? 'sm:p-6 sm:justify-center' : ''}`}>
+                <h3 className={`mb-3 font-medium text-text-primary leading-snug line-clamp-2 ${wide ? 'text-[14.5px] sm:text-[18px]' : 'text-[14.5px]'}`}>{cert.title}</h3>
+                {wide && <p className="hidden sm:block mb-4 text-[14px] text-text-muted leading-relaxed">{cert.description}</p>}
+                <Meta c={cert} />
+              </div>
+            </motion.button>
+          );
+        })}
       </div>
 
       <AnimatePresence>
