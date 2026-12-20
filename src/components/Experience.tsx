@@ -25,31 +25,44 @@ export default function Experience() {
         subtitle={id ? 'Dari web developer sampai AI engineer dan pemimpin proyek.' : 'From web developer to AI engineer and project lead.'}
       />
 
-      {/* Timeline from the first version: one line, a dot per role. */}
-      <ol className="relative max-w-3xl mx-auto">
-        <span className="absolute left-[7px] top-2 bottom-2 w-px bg-glass-border" aria-hidden />
-        {roles(id).map((r, i) => (
-          <motion.li
-            key={r.role + r.org}
-            initial={{ opacity: 0, x: -12 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true, margin: '-40px' }}
-            transition={{ delay: i * 0.05, duration: 0.45 }}
-            className="relative flex gap-6 pb-5 last:pb-0"
-          >
-            <span className="relative mt-6 shrink-0 w-[15px] h-[15px] rounded-full bg-bg-primary border border-line-strong flex items-center justify-center" aria-hidden>
-              <span className="w-[5px] h-[5px] rounded-full bg-accent" />
-            </span>
-            <div className="glass-card-interactive flex-1 p-5 md:p-6">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h3 className="text-[17px] font-medium text-text-primary">{r.role}</h3>
-                <p className="text-[13px] text-text-dim tabular-nums">{r.period}</p>
+      {/* Three columns: period left of the line, the line and dot, then the role aligned with the dot.
+          The details sit in a soft gradient panel instead of a boxed card. */}
+      <ol className="max-w-4xl mx-auto">
+        {roles(id).map((r, i, all) => {
+          const first = i === 0;
+          const last = i === all.length - 1;
+          return (
+            <motion.li
+              key={r.role + r.org}
+              initial={{ opacity: 0, y: 12 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-40px' }}
+              transition={{ delay: i * 0.05, duration: 0.45 }}
+              className="grid grid-cols-[15px_1fr] md:grid-cols-[140px_15px_1fr] gap-x-5 md:gap-x-6"
+            >
+              <p className="hidden md:block pt-[5px] text-right text-[13px] text-text-dim tabular-nums">{r.period}</p>
+
+              <div className="relative" aria-hidden>
+                <span className={`absolute left-[7px] w-px bg-glass-border ${first ? 'top-[12px]' : 'top-0'} ${last ? 'h-[12px]' : 'bottom-0'}`} />
+                <span className="relative mt-[5px] w-[15px] h-[15px] rounded-full bg-bg-primary border border-line-strong flex items-center justify-center">
+                  <span className="w-[5px] h-[5px] rounded-full bg-accent" />
+                </span>
               </div>
-              <p className="text-[14px] text-text-muted">{r.org}</p>
-              <p className="mt-3 text-[14.5px] text-text-muted leading-relaxed">{r.desc}</p>
-            </div>
-          </motion.li>
-        ))}
+
+              <div className={last ? '' : 'pb-10'}>
+                <h3 className="text-[17px] leading-[26px] font-medium text-text-primary">{r.role}</h3>
+                <p className="md:hidden text-[13px] text-text-dim tabular-nums">{r.period}</p>
+                <div
+                  className="mt-3 rounded-2xl p-5"
+                  style={{ background: 'linear-gradient(90deg, color-mix(in oklab, var(--accent) 9%, transparent), transparent 85%)' }}
+                >
+                  <p className="text-[14px] text-text-primary">{r.org}</p>
+                  <p className="mt-1.5 text-[14.5px] text-text-muted leading-relaxed">{r.desc}</p>
+                </div>
+              </div>
+            </motion.li>
+          );
+        })}
       </ol>
     </section>
   );
