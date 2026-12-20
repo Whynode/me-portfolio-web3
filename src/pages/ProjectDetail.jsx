@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import Footer from '../components/Footer';
 import { useParams, Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 
@@ -7,8 +8,9 @@ import imgJagaHukum from '../assets/portfolio_image/project-jagahukum.jpg';
 import imgInfoLoker from '../assets/portfolio_image/project-infoloker.jpg';
 import imgCorplex from '../assets/portfolio_image/project-corplex.jpg';
 import imgVico from '../assets/portfolio_image/project-vico.png';
+import imgJuncto from '../assets/portfolio_image/project-juncto.jpg';
 
-const projectKeys = ['jagahukum', 'infoloker', 'corplex', 'vico-prd-generator'];
+const projectKeys = ['jagahukum', 'juncto', 'infoloker', 'corplex', 'vico-prd-generator'];
 
 const projectDatabase = (lang) => {
   const id = lang === 'id';
@@ -42,6 +44,36 @@ const projectDatabase = (lang) => {
         ? 'Menjaga setiap jawaban tetap akurat dan bersumber di atas korpus jutaan potongan teks, sambil mempertahankan waktu respons di bawah 500 ms.'
         : 'Keeping every answer accurate and sourced over a corpus of millions of text chunks while holding response time under 500 ms.',
       liveUrl: 'https://jagahukum.com',
+    },
+    juncto: {
+      title: 'Juncto Media',
+      category: id ? 'MEDIA HUKUM' : 'LEGAL MEDIA',
+      date: id ? 'Juni 2026 s.d. Sekarang' : 'June 2026 to Present',
+      role: 'Project Manager',
+      image: imgJuncto,
+      overview: id
+        ? 'Juncto Media adalah portal berita dan informasi hukum Indonesia yang menghubungkan fakta, regulasi, dan keadilan dari pusat sampai kabupaten dan kota. Berita disusun dalam 5 rubrik, dilengkapi pencarian regulasi dan putusan, forum hukum, serta asisten JO.AI yang menjawab pertanyaan pasal dan putusan lengkap dengan dasar hukumnya.'
+        : 'Juncto Media is an Indonesian legal news and information portal connecting facts, regulation, and justice from the capital down to regencies and cities. News is organized into 5 desks, with regulation and court ruling search, a legal forum, and the JO.AI assistant that answers questions on articles and rulings with their legal basis.',
+      techStack: ['Next.js', 'Cloudflare Pages', 'JO.AI', 'n8n', 'Claude'],
+      features: id ? [
+        '5 rubrik hukum, Nasional, Daerah, Bisnis, Klinik Hukum, dan Kaidah Hukum',
+        'Ticker regulasi baru dari UU, PP, sampai POJK',
+        'Asisten hukum JO.AI dengan jawaban yang menyertakan dasar hukum',
+        'Pencarian regulasi dan putusan serta forum hukum',
+        'Langganan Juncto+ dan etalase iklan yang terpisah dari berita',
+        'Program jurnalis daerah dan pedoman media siber',
+      ] : [
+        '5 legal desks, National, Regional, Business, Legal Clinic, and Legal Doctrine',
+        'Ticker of new regulations from statutes to financial authority rules',
+        'JO.AI legal assistant whose answers include their legal basis',
+        'Regulation and court ruling search plus a legal forum',
+        'Juncto+ subscription and an ad showcase kept apart from the news',
+        'Regional journalist program and cyber media guidelines',
+      ],
+      challenges: id
+        ? 'Menjaga redaksi tetap cepat dan akurat di banyak rubrik sekaligus, sambil memastikan iklan selalu berlabel dan tidak bercampur dengan berita.'
+        : 'Keeping the newsroom fast and accurate across many desks while making sure ads are always labeled and never mixed with news.',
+      liveUrl: 'https://juncto.pages.dev',
     },
     infoloker: {
       title: 'InfoLoker',
@@ -137,164 +169,90 @@ const projectDatabase = (lang) => {
 export default function ProjectDetail() {
   const { id } = useParams();
   const { lang } = useLanguage();
+  const isId = lang === 'id';
   const db = projectDatabase(lang);
   const key = db[id] ? id : projectKeys[0];
   const project = db[key];
-  const currentIndex = projectKeys.indexOf(key);
+  const idx = projectKeys.indexOf(key);
+  const prev = idx > 0 ? projectKeys[idx - 1] : null;
+  const next = idx < projectKeys.length - 1 ? projectKeys[idx + 1] : null;
 
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [id]);
 
-  const prevProject = currentIndex > 0 ? projectKeys[currentIndex - 1] : null;
-  const nextProject = currentIndex < projectKeys.length - 1 ? projectKeys[currentIndex + 1] : null;
-
   return (
-    <div className="pt-28 pb-20 px-6 max-w-5xl mx-auto min-h-screen relative z-10">
-      <div className="glow-blob glow-blob-purple w-[400px] h-[400px] absolute top-[10%] right-[-10%] opacity-[0.07]"></div>
+    <>
+      <section className="relative px-6 md:px-12 pt-28 pb-16">
+        <Link to="/#portfolio" className="inline-flex items-center gap-2 text-[14px] text-text-muted hover:text-text-primary transition-colors">
+          <span aria-hidden>←</span> {isId ? 'Kembali ke proyek' : 'Back to projects'}
+        </Link>
 
-      <Link to="/" className="inline-flex items-center text-text-muted hover:text-accent transition-colors duration-300 mb-8 group" data-hover>
-        <svg className="w-3.5 h-3.5 mr-2 transform group-hover:-translate-x-2 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-        </svg>
-        <span className="text-xs font-medium">{lang === 'id' ? 'Kembali ke Portofolio' : 'Back to Portfolio'}</span>
-      </Link>
-
-      <header className="mb-12">
-        <motion.div initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.1 }} className="mb-3">
-          <span className="inline-flex px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-[9px] font-bold tracking-widest">
-            {project.category}
-          </span>
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-10 max-w-3xl">
+          <p className="eyebrow">{project.category}</p>
+          <h1 className="text-4xl md:text-6xl font-medium text-text-primary tracking-[-0.035em] leading-[1.05]">{project.title}</h1>
+          <p className="mt-6 text-lg text-text-muted leading-relaxed">{project.overview}</p>
         </motion.div>
-        <motion.h1 
-          initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.2 }}
-          className="text-2xl md:text-4xl lg:text-[2.5rem] font-bold text-text-primary mb-5 leading-tight"
-        >
-          {project.title}
-        </motion.h1>
-        <motion.div 
-          initial={{ y: 15, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.3 }}
-          className="flex flex-wrap gap-5 text-xs text-text-muted border-t border-b border-glass-border py-3"
-        >
-          <p><strong className="text-text-primary">{lang === 'id' ? 'Peran' : 'Role'}</strong> {project.role}</p>
-          <p><strong className="text-text-primary">{lang === 'id' ? 'Periode' : 'Period'}</strong> {project.date}</p>
+
+        <dl className="glass-card mt-10 grid grid-cols-1 sm:grid-cols-3 overflow-hidden">
+          <div className="p-6">
+            <dt className="text-[13px] text-text-dim">{isId ? 'Peran' : 'Role'}</dt>
+            <dd className="mt-2 text-[16px] text-text-primary">{project.role}</dd>
+          </div>
+          <div className="p-6 border-t sm:border-t-0 sm:border-l border-glass-border">
+            <dt className="text-[13px] text-text-dim">{isId ? 'Periode' : 'Period'}</dt>
+            <dd className="mt-2 text-[16px] text-text-primary">{project.date}</dd>
+          </div>
+          <div className="p-6 border-t sm:border-t-0 sm:border-l border-glass-border flex items-center">
+            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+              {isId ? 'Kunjungi situs' : 'Visit site'} <span aria-hidden>↗</span>
+            </a>
+          </div>
+        </dl>
+
+        <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15, duration: 0.7 }} className="glass-card mt-6 p-2.5">
+          <img src={project.image} alt={project.title} className="w-full aspect-[16/10] object-cover object-top rounded-[14px]" />
         </motion.div>
-        {project.liveUrl && (
-          <motion.a
-            href={project.liveUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            initial={{ y: 15, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.35 }}
-            className="inline-flex items-center gap-2 px-6 py-3 mt-4 bg-violet-600 hover:bg-violet-500 text-white font-medium rounded-full transition-all duration-300 shadow-[0_0_15px_rgba(139,92,246,0.4)] hover:shadow-[0_0_25px_rgba(139,92,246,0.6)] hover:-translate-y-1"
-            data-hover
-          >
-            <span>{lang === 'id' ? 'Kunjungi Website' : 'Visit Website'}</span>
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
-            </svg>
-          </motion.a>
-        )}
-      </header>
+      </section>
 
-      <motion.div 
-        initial={{ scale: 0.97, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} transition={{ delay: 0.4, duration: 0.7 }}
-        className="w-full aspect-video md:aspect-21/9 rounded-2xl border border-glass-border overflow-hidden mb-12 relative group shadow-card"
-      >
-        <img src={project.image} alt={project.title} className="w-full h-full object-cover transform hover:scale-[1.02] transition-transform duration-700" />
-        <div className="absolute inset-0 bg-linear-to-t from-bg-primary via-transparent to-transparent pointer-events-none opacity-60"></div>
-      </motion.div>
-
-      <div className="grid md:grid-cols-3 gap-8 mb-16">
-        
-        <div className="md:col-span-2">
-          <motion.section initial={{ y: 15, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}>
-            <h3 className="text-base font-bold text-text-primary mb-3 flex items-center gap-2">
-              <div className="w-5 h-5 rounded-md bg-linear-to-br from-accent/15 to-accent/5 border border-accent/20 flex items-center justify-center" style={{ transform: 'perspective(100px) rotateX(4deg)' }}>
-                <svg className="w-2.5 h-2.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 6.042A8.967 8.967 0 006 3.75c-1.052 0-2.062.18-3 .512v14.25A8.987 8.987 0 016 18c2.305 0 4.408.867 6 2.292m0-14.25a8.966 8.966 0 016-2.292c1.052 0 2.062.18 3 .512v14.25A8.987 8.987 0 0018 18a8.967 8.967 0 00-6 2.292m0-14.25v14.25" /></svg>
-              </div>
-              {lang === 'id' ? 'Tinjauan Proyek' : 'Project Overview'}
-            </h3>
-            <p className="text-sm text-text-muted leading-relaxed">{project.overview}</p>
-          </motion.section>
-
-          <motion.section initial={{ y: 15, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} className="mt-8">
-            <h3 className="text-base font-bold text-text-primary mb-3 flex items-center gap-2">
-              <div className="w-5 h-5 rounded-md bg-linear-to-br from-accent/15 to-accent/5 border border-accent/20 flex items-center justify-center" style={{ transform: 'perspective(100px) rotateX(4deg)' }}>
-                <svg className="w-2.5 h-2.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z" /></svg>
-              </div>
-              {lang === 'id' ? 'Fitur Utama' : 'Key Features'}
-            </h3>
-            <ul className="space-y-2">
-              {project.features.map((feature, i) => (
-                <motion.li 
-                  key={i}
-                  initial={{ opacity: 0, x: -10 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: i * 0.08 }}
-                  className="flex items-start gap-2.5 text-sm text-text-muted"
-                >
-                  <span className="w-4 h-4 rounded-full bg-accent/10 border border-accent/20 flex items-center justify-center shrink-0 mt-0.5">
-                    <span className="w-1 h-1 rounded-full bg-accent"></span>
-                  </span>
-                  {feature}
-                </motion.li>
+      <section className="rail-section">
+        <div className="grid lg:grid-cols-[1.4fr_1fr] gap-12">
+          <div>
+            <h2 className="text-2xl font-medium text-text-primary">{isId ? 'Fitur utama' : 'Key features'}</h2>
+            <ul className="mt-6 border-t border-glass-border">
+              {project.features.map((f) => (
+                <li key={f} className="py-4 border-b border-glass-border text-[16px] text-text-muted leading-relaxed">{f}</li>
               ))}
             </ul>
-          </motion.section>
-
-          <motion.section initial={{ y: 15, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }} className="mt-8">
-            <h3 className="text-base font-bold text-text-primary mb-3 flex items-center gap-2">
-              <div className="w-5 h-5 rounded-md bg-linear-to-br from-accent/15 to-accent/5 border border-accent/20 flex items-center justify-center" style={{ transform: 'perspective(100px) rotateX(4deg)' }}>
-                <svg className="w-2.5 h-2.5 text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" /></svg>
-              </div>
-              {lang === 'id' ? 'Tantangan' : 'Challenges'}
-            </h3>
-            <div className="glass-card p-4 rounded-xl">
-              <p className="text-sm text-text-muted leading-relaxed">{project.challenges}</p>
-            </div>
-          </motion.section>
-        </div>
-
-        <div>
-          <motion.section initial={{ y: 15, opacity: 0 }} whileInView={{ y: 0, opacity: 1 }} viewport={{ once: true }}>
-            <h3 className="text-sm font-bold text-text-primary mb-3">{lang === 'id' ? 'Teknologi' : 'Technology'}</h3>
-            <div className="flex flex-wrap gap-2">
-              {project.techStack.map((tech, i) => (
-                <span key={i} className="px-3 py-1.5 rounded-lg glass-card text-accent text-xs font-semibold">{tech}</span>
-              ))}
-            </div>
-          </motion.section>
-        </div>
-      </div>
-
-      <div className="flex justify-between items-center border-t border-glass-border pt-8">
-        {prevProject ? (
-          <Link to={`/project/${prevProject}`} className="group flex items-center gap-3 text-text-muted hover:text-accent transition-colors duration-300" data-hover>
-            <svg className="w-4 h-4 transform group-hover:-translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-            </svg>
+          </div>
+          <div className="space-y-10">
             <div>
-              <span className="text-[9px] uppercase tracking-widest text-text-dim block">{lang === 'id' ? 'Sebelumnya' : 'Previous'}</span>
-              <span className="text-xs font-semibold">{db[prevProject].title}</span>
+              <h2 className="text-2xl font-medium text-text-primary">{isId ? 'Tantangan' : 'Challenge'}</h2>
+              <p className="mt-4 text-[16px] text-text-muted leading-relaxed">{project.challenges}</p>
             </div>
-          </Link>
-        ) : <div />}
-        
-        {nextProject ? (
-          <Link to={`/project/${nextProject}`} className="group flex items-center gap-3 text-text-muted hover:text-accent transition-colors duration-300 text-right" data-hover>
             <div>
-              <span className="text-[9px] uppercase tracking-widest text-text-dim block">{lang === 'id' ? 'Selanjutnya' : 'Next'}</span>
-              <span className="text-xs font-semibold">{db[nextProject].title}</span>
+              <h2 className="text-2xl font-medium text-text-primary">{isId ? 'Teknologi' : 'Technology'}</h2>
+              <p className="mt-4 text-[16px] text-text-muted leading-relaxed">{project.techStack.join(' · ')}</p>
             </div>
-            <svg className="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-              <path strokeLinecap="round" strokeLinejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3" />
-            </svg>
+          </div>
+        </div>
+      </section>
+
+      <nav className="rail-section !py-10 flex justify-between gap-6">
+        {prev ? (
+          <Link to={`/project/${prev}`} className="group">
+            <span className="block text-[13px] text-text-dim">{isId ? 'Sebelumnya' : 'Previous'}</span>
+            <span className="text-[17px] text-text-primary group-hover:text-accent transition-colors">← {db[prev].title}</span>
           </Link>
-        ) : <div />}
-      </div>
-    </div>
+        ) : <span />}
+        {next ? (
+          <Link to={`/project/${next}`} className="group text-right">
+            <span className="block text-[13px] text-text-dim">{isId ? 'Selanjutnya' : 'Next'}</span>
+            <span className="text-[17px] text-text-primary group-hover:text-accent transition-colors">{db[next].title} →</span>
+          </Link>
+        ) : <span />}
+      </nav>
+      <Footer />
+    </>
   );
 }

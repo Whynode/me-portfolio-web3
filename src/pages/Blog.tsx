@@ -231,13 +231,11 @@ function ArticleCard({ item, index, onSelect }: ArticleCardProps) {
       <div className="glass-card-interactive rounded-2xl overflow-hidden h-full relative">
         {/* Glassmorphism title header */}
         <div className="relative h-40 overflow-hidden flex items-end p-6">
-          {/* Background gradient */}
-          <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${item.color}15, ${item.color}05, transparent)` }} />
           <div className="absolute inset-x-0 top-0 bottom-20 flex items-center justify-center opacity-45 group-hover:opacity-65 transition-all duration-500">
             <img 
               src={item.icon} 
               alt={item.title} 
-              className="w-16 h-16 object-contain filter drop-shadow-[0_0_25px_rgba(167,139,250,0.4)] group-hover:scale-110 transition-transform duration-500" 
+              className="w-16 h-16 object-contain group-hover:scale-110 transition-transform duration-500" 
             />
           </div>
           
@@ -293,10 +291,9 @@ function ArticleModal({ item, onClose }: ArticleModalProps) {
       >
         {/* Header */}
         <div className="relative overflow-hidden rounded-t-2xl">
-          <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${item.color}20, ${item.color}08, transparent)` }} />
           <div className="relative z-10 p-6 pb-4 flex items-start justify-between">
             <div className="flex items-center gap-4">
-              <div className="w-14 h-14 rounded-xl bg-glass-bg border border-glass-border flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.3)] p-3" style={{ transform: 'perspective(150px) rotateX(4deg) rotateY(-2deg)' }}>
+              <div className="w-14 h-14 rounded-xl bg-bg-elevated border border-glass-border flex items-center justify-center p-3" style={{ transform: 'perspective(150px) rotateX(4deg) rotateY(-2deg)' }}>
                 <img src={item.icon} alt={item.title} className="w-full h-full object-contain" />
               </div>
               <div>
@@ -397,19 +394,17 @@ function CategorySection({ title, subtitle, icon, items, badge }: CategorySectio
         animate={isInView ? { opacity: 1, y: 0 } : {}}
         className="flex items-center gap-4 mb-10"
       >
-        <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-accent/15 to-accent/5 border border-accent/20 flex items-center justify-center text-xl shadow-[0_4px_16px_rgba(167,139,250,0.1),inset_0_1px_0_rgba(255,255,255,0.06)]" style={{ transform: 'perspective(200px) rotateX(5deg) rotateY(-3deg)' }}>
+        <div className="w-11 h-11 rounded-xl border border-glass-border flex items-center justify-center text-xl">
           {icon}
         </div>
         <div>
-          <div className="inline-flex px-2.5 py-0.5 rounded-full bg-accent/8 border border-accent/15 text-accent text-[9px] font-bold tracking-widest mb-1">
-            {badge}
-          </div>
+          <p className="text-[12px] text-text-dim">{badge}</p>
           <h2 className="text-2xl font-bold text-text-primary">{title}</h2>
         </div>
       </motion.div>
 
       {/* Cards grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
         {items.map((item, i) => (
           <ArticleCard key={item.id} item={item} index={i} onSelect={setSelected} />
         ))}
@@ -426,9 +421,7 @@ function CategorySection({ title, subtitle, icon, items, badge }: CategorySectio
 /* ───────── BLOG PAGE ───────── */
 export default function Blog() {
   return (
-    <div className="pt-28 pb-16 px-6 max-w-7xl mx-auto min-h-screen relative z-10">
-      <div className="glow-blob glow-blob-purple w-[500px] h-[500px] absolute top-[5%] right-[-10%] opacity-[0.06]"></div>
-      <div className="glow-blob glow-blob-blue w-[400px] h-[400px] absolute bottom-[10%] left-[-8%] opacity-[0.05]"></div>
+    <div className="pt-28 pb-16 px-6 md:px-12 min-h-screen relative">
 
       {/* Back link */}
       <Link to="/" className="inline-flex items-center text-text-muted hover:text-accent transition-colors duration-300 mb-8 group" data-hover>
@@ -445,28 +438,13 @@ export default function Blog() {
         transition={{ duration: 0.5 }}
         className="mb-6"
       >
-        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/5 border border-accent/15 text-accent text-[10px] font-semibold tracking-widest mb-4">
-          TECH KNOWLEDGE BASE
-        </div>
-        <h1 className="text-3xl md:text-4xl font-bold text-text-primary mb-3">
-          Blog <span className="text-gradient">Teknologi</span>
-        </h1>
+        <p className="eyebrow">Blog</p>
+        <h1 className="text-4xl md:text-5xl font-medium text-text-primary mb-4 tracking-[-0.03em]">Catatan teknologi.</h1>
         <p className="text-text-muted max-w-lg text-sm">
           Eksplorasi mendalam tentang tools dan bahasa pemrograman yang membentuk ekosistem pembangunan digital modern.
         </p>
       </motion.div>
 
-      {/* Animated divider */}
-      <div className="relative py-2 overflow-hidden mb-4">
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-glass-border to-transparent relative">
-          <motion.div
-            className="absolute top-1/2 -translate-y-1/2 w-16 h-[3px] rounded-full"
-            style={{ background: 'linear-gradient(90deg, transparent, rgba(167,139,250,0.5), transparent)' }}
-            animate={{ left: ['-10%', '110%'] }}
-            transition={{ duration: 4, repeat: Infinity, ease: 'linear', repeatDelay: 2 }}
-          />
-        </div>
-      </div>
 
       {/* Tools Section */}
       <CategorySection
@@ -477,17 +455,6 @@ export default function Blog() {
         items={toolsData}
       />
 
-      {/* Divider */}
-      <div className="relative py-3 overflow-hidden">
-        <div className="w-full h-px bg-gradient-to-r from-transparent via-glass-border to-transparent relative">
-          <motion.div
-            className="absolute top-1/2 -translate-y-1/2 w-20 h-[3px] rounded-full"
-            style={{ background: 'linear-gradient(90deg, transparent, rgba(129,140,248,0.5), transparent)' }}
-            animate={{ left: ['-10%', '110%'] }}
-            transition={{ duration: 5, repeat: Infinity, ease: 'linear', repeatDelay: 1.5 }}
-          />
-        </div>
-      </div>
 
       {/* Languages Section */}
       <CategorySection
@@ -516,7 +483,7 @@ export default function Blog() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="w-11 h-11 rounded-xl glass-card-interactive flex items-center justify-center text-text-muted hover:text-accent hover:shadow-[0_0_20px_rgba(167,139,250,0.12)] transition-all duration-500 group"
+                className="w-11 h-11 rounded-xl glass-card-interactive flex items-center justify-center text-text-muted hover:text-accent transition-all duration-500 group"
                 data-hover
                 title={link.name}
               >

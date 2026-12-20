@@ -1,181 +1,153 @@
 @import "tailwindcss";
 
-@theme {
-  /* Backgrounds — deep dark */
-  --color-bg-primary: #050507;
-  --color-bg-card: #0c0c10;
-  --color-bg-elevated: #131318;
+@custom-variant dark (&:where(.dark, .dark *));
 
-  /* Accent — violet/lavender */
-  --color-accent: #a78bfa;
-  --color-accent-blue: #818cf8;
-  --color-accent-dim: rgba(167, 139, 250, 0.12);
-
-  /* Text */
-  --color-text-primary: #e8e8ed;
-  --color-text-muted: #6b6b78;
-  --color-text-dim: #42424d;
-
-  /* Glass */
-  --color-glass-bg: rgba(255, 255, 255, 0.04);
-  --color-glass-border: rgba(255, 255, 255, 0.07);
-  --color-glass-border-hover: rgba(167, 139, 250, 0.2);
-
-  /* Shadows */
-  --shadow-card: 0 8px 40px rgba(0, 0, 0, 0.5);
-  --shadow-glow: 0 0 50px rgba(167, 139, 250, 0.08);
-  --shadow-glow-strong: 0 0 60px rgba(167, 139, 250, 0.18);
+/* Raw theme values. Light is the default, .dark on <html> switches.
+   Palette is a deep amethyst, kept desaturated so it reads luxury, not neon. */
+:root {
+  --bg: #f7f5fa;
+  --card: #ffffff;
+  --elevated: #fbfafd;
+  --fg: #1a1523;
+  --muted: #625c6e;
+  --dim: #8e879a;
+  --accent: #5b3e96;
+  --accent-fg: #ffffff;
+  --accent-soft: #7a5cb8;
+  --line: rgba(40, 24, 72, 0.13);
+  --line-strong: rgba(40, 24, 72, 0.3);
+  --glass: #ffffff;
+  --glass-nav: rgba(247, 245, 250, 0.74);
+  --grain-opacity: 0.05;
+  color-scheme: light;
 }
 
-/* ======================= BASE ======================= */
+.dark {
+  --bg: #0b0910;
+  --card: #141119;
+  --elevated: #1a1621;
+  --fg: #f4f1f8;
+  --muted: #a49cb2;
+  --dim: #6f6780;
+  --accent: #b39ae8;
+  --accent-fg: #160f24;
+  --accent-soft: #c9b6f0;
+  --line: rgba(220, 205, 255, 0.11);
+  --line-strong: rgba(220, 205, 255, 0.26);
+  --glass: #121017;
+  --glass-nav: rgba(11, 9, 16, 0.72);
+  --grain-opacity: 0.06;
+  color-scheme: dark;
+}
+
+@theme {
+  --color-bg-primary: var(--bg);
+  --color-bg-card: var(--card);
+  --color-bg-elevated: var(--elevated);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-text-primary: var(--fg);
+  --color-text-muted: var(--muted);
+  --color-text-dim: var(--dim);
+  --color-glass-border: var(--line);
+  --color-line-strong: var(--line-strong);
+}
+
 @layer base {
-  * { scrollbar-width: thin; scrollbar-color: rgba(167, 139, 250, 0.12) transparent; }
   html { scroll-behavior: smooth; }
   body {
-    font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, "Helvetica Neue", Arial, sans-serif;
     @apply bg-bg-primary text-text-muted antialiased min-h-screen;
-    font-size: 14px;
-    letter-spacing: 0.01em;
-    selection { @apply bg-accent/25 text-white; }
+    font-size: 15px;
+    letter-spacing: -0.01em;
+    transition: background-color 0.3s ease, color 0.3s ease;
+  }
+  /* Static film grain. One fixed layer, no animation. */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    pointer-events: none;
+    opacity: var(--grain-opacity);
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  h1, h2, h3, h4 { letter-spacing: -0.025em; }
+  ::selection { background: color-mix(in oklab, var(--accent) 25%, transparent); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px; }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
   }
 }
 
-/* ======================= UTILITIES ======================= */
-@layer utilities {
-  /* Gradient text */
-  .text-gradient {
-    @apply text-transparent bg-clip-text;
-    background-image: linear-gradient(135deg, #a78bfa 0%, #818cf8 50%, #c4b5fd 100%);
+@layer components {
+  /* InfoLoker style frame: two rails run the full page height. */
+  .rails {
+    @apply relative mx-auto max-w-6xl;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
   }
+  /* Each section starts with a hairline that has a dot where it meets the rails. */
+  .rail-section {
+    @apply relative px-6 md:px-12 py-20 md:py-28;
+    border-top: 1px solid var(--line);
+  }
+  .rail-section::before,
+  .rail-section::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 7px;
+    height: 7px;
+    background: var(--bg);
+    border: 1px solid var(--line-strong);
+  }
+  .rail-section::before { left: -4px; }
+  .rail-section::after { right: -4px; }
 
-  /* ---- GLASSMORPHISM Cards ---- */
-  .glass-card {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
+  .eyebrow {
+    @apply mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted;
+  }
+}
+
+@layer utilities {
+  /* Flat surface with a hairline border. No glow, no shadow. */
+  .glass-card,
+  .glass-card-interactive {
+    background: var(--glass);
+    border: 1px solid var(--line);
     border-radius: 16px;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    will-change: transform;
-    transform: translateZ(0);
   }
   .glass-card-interactive {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    border-radius: 16px;
-    backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
-    will-change: transform;
-    transform: translateZ(0);
+    transition: border-color 0.25s ease;
   }
-  .glass-card-interactive:hover {
-    background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(167, 139, 250, 0.15);
-    box-shadow: 0 8px 40px rgba(167, 139, 250, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  }
+  .glass-card-interactive:hover { border-color: var(--line-strong); }
 
-  /* Strong glassmorphism (navbar, modals) */
+  /* Only the navbar and modals blur what is behind them. */
   .glass-strong {
-    background: rgba(12, 12, 16, 0.65);
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    backdrop-filter: blur(20px) saturate(1.2);
-    -webkit-backdrop-filter: blur(20px) saturate(1.2);
-    will-change: transform;
-    transform: translateZ(0);
+    background: var(--glass-nav);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
   }
 
-  /* Dot grid background */
-  .dot-grid {
-    background-image: radial-gradient(circle, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 32px 32px;
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium transition;
+    background: var(--accent);
+    color: var(--accent-fg);
   }
-
-  /* Section glow blob */
-  .glow-blob {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    pointer-events: none;
-    opacity: 0.12;
-    will-change: transform, opacity;
-    transform: translateZ(0);
+  .btn-primary:hover { opacity: 0.88; }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-text-primary transition;
+    background: var(--glass);
+    border: 1px solid var(--line-strong);
   }
-  .glow-blob-purple { background: #a78bfa; }
-  .glow-blob-blue { background: #818cf8; }
-}
+  .btn-secondary:hover { border-color: var(--accent); }
 
-/* ======================= ANIMATIONS ======================= */
-
-/* Beam line falling */
-@keyframes beam-fall {
-  0% { transform: translateY(-100vh); opacity: 0; }
-  10% { opacity: 1; }
-  90% { opacity: 1; }
-  100% { transform: translateY(100vh); opacity: 0; }
+  .field {
+    @apply w-full rounded-xl px-4 py-3.5 text-sm text-text-primary outline-none transition placeholder:text-text-dim;
+    background: var(--elevated);
+    border: 1px solid var(--line);
+  }
+  .field:focus { border-color: var(--accent); }
 }
-
-/* Floating animation */
-@keyframes float {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-10px); }
-}
-@keyframes float-slow {
-  0%, 100% { transform: translateY(0px) rotate(0deg); }
-  50% { transform: translateY(-14px) rotate(2deg); }
-}
-@keyframes float-reverse {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(10px); }
-}
-
-/* Pulse glow */
-@keyframes pulse-glow {
-  0%, 100% { opacity: 0.5; transform: scale(1); }
-  50% { opacity: 1; transform: scale(1.05); }
-}
-
-/* Glow pulse for step numbers */
-@keyframes glow-pulse {
-  0%, 100% { box-shadow: 0 0 12px rgba(167, 139, 250, 0.15); }
-  50% { box-shadow: 0 0 24px rgba(167, 139, 250, 0.3); }
-}
-
-/* Shimmer */
-@keyframes shimmer {
-  0% { background-position: -200% 0; }
-  100% { background-position: 200% 0; }
-}
-
-/* Horizontal marquee for tech ticker */
-@keyframes marquee {
-  0% { transform: translateX(0); }
-  100% { transform: translateX(-50%); }
-}
-
-.animate-float { animation: float 5s ease-in-out infinite; }
-.animate-float-slow { animation: float-slow 7s ease-in-out infinite; }
-.animate-float-reverse { animation: float-reverse 6s ease-in-out infinite; }
-.animate-pulse-glow { animation: pulse-glow 3s ease-in-out infinite; }
-.animate-glow-pulse { animation: glow-pulse 3s ease-in-out infinite; }
-.animate-marquee { animation: marquee var(--marquee-duration, 30s) linear infinite; }
-.animate-shimmer {
-  background: linear-gradient(90deg, transparent 25%, rgba(167, 139, 250, 0.06) 50%, transparent 75%);
-  background-size: 200% 100%;
-  animation: shimmer 4s linear infinite;
-}
-
-/* Beam line */
-.beam-line {
-  position: absolute;
-  width: 1px;
-  height: 100px;
-  background: linear-gradient(180deg, transparent 0%, rgba(167, 139, 250, 0.25) 50%, transparent 100%);
-  animation: beam-fall var(--duration, 8s) linear infinite;
-  animation-delay: var(--delay, 0s);
-}
-
-/* ======================= SCROLLBAR ======================= */
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: transparent; }
-::-webkit-scrollbar-thumb { background: rgba(167, 139, 250, 0.12); border-radius: 4px; }
-::-webkit-scrollbar-thumb:hover { background: rgba(167, 139, 250, 0.25); }

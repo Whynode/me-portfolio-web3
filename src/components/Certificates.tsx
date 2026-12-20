@@ -1,8 +1,8 @@
-import React, { useState, useRef } from 'react';
-import { motion, AnimatePresence, useInView } from 'framer-motion';
+import React, { useState, useEffect } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import { useLanguage } from './Navbar';
+import SectionHeader from './SectionHeader';
 
-// Import actual certificate images
 import mtcnaImage from '../assets/images/cer-image/MTCNA.jpg';
 import aiBasicImage from '../assets/images/cer-image/Belajar Dasar AI.jpg';
 import cloudAwsImage from '../assets/images/cer-image/Belajar Dasar Cloud dan Gen AI di AWS.jpg';
@@ -12,269 +12,91 @@ import pythonImage from '../assets/images/cer-image/Memulai Pemrograman dengan P
 import logicImage from '../assets/images/cer-image/Programming Logic 101.jpg';
 
 interface Certificate {
-  id: number;
   title: string;
   issuer: string;
   date: string;
-  category: string;
   image: string;
   description: string;
-  isFeatured?: boolean;
 }
 
 const certificates: Certificate[] = [
-  {
-    id: 2,
-    title: "MikroTik Certified Network Associate",
-    issuer: "by MikroTik",
-    date: "2026",
-    category: "NETWORKING",
-    image: mtcnaImage,
-    description: "Ranked 1st among 59 students with a 100% score. Certified expertise in MikroTik networking and RouterOS.",
-    isFeatured: true,
-  },
-  {
-    id: 3,
-    title: "Basic AI Essentials",
-    issuer: "by Dicoding x Google Cloud",
-    date: "2025",
-    category: "AI",
-    image: aiBasicImage,
-    description: "Fundamental AI, machine learning, and deep learning concepts mastered through Dicoding's Google Cloud partner program.",
-    isFeatured: true,
-  },
-  {
-    id: 4,
-    title: "Cloud & Generative AI Basics",
-    issuer: "by Dicoding x AWS",
-    date: "2025",
-    category: "CLOUD & AI",
-    image: cloudAwsImage,
-    description: "Mastered AWS Cloud infrastructure and explored core concepts of machine learning and generative AI.",
-  },
-  {
-    id: 5,
-    title: "Data Visualization Foundations",
-    issuer: "by Dicoding x Google Devs",
-    date: "2025",
-    category: "DATA",
-    image: dataVizImage,
-    description: "Mastered effective data storytelling and visualization using Google Sheets following industry-best design principles.",
-  },
-  {
-    id: 6,
-    title: "Software Development Fundamentals",
-    issuer: "by Dicoding",
-    date: "2025",
-    category: "DEVELOPMENT",
-    image: softwareDevImage,
-    description: "Acquired core skills in HTML, CSS, and JavaScript for software development based on industry standards.",
-  },
-  {
-    id: 7,
-    title: "Python Programming",
-    issuer: "by Dicoding x Google Devs",
-    date: "2025",
-    category: "PROGRAMMING",
-    image: pythonImage,
-    description: "Comprehensive training in Python including data interaction, control flow, and object-oriented programming foundations.",
-  },
-  {
-    id: 8,
-    title: "Programming Logic 101",
-    issuer: "by Dicoding",
-    date: "2025",
-    category: "LOGIC",
-    image: logicImage,
-    description: "Mastered logic gates and computational thinking methods to solve complex programming problems effectively.",
-  },
+  { title: 'MikroTik Certified Network Associate', issuer: 'MikroTik', date: '2026', image: mtcnaImage, description: 'Ranked 1st among 59 students with a 100% score. Certified expertise in MikroTik networking and RouterOS.' },
+  { title: 'Basic AI Essentials', issuer: 'Dicoding x Google Cloud', date: '2025', image: aiBasicImage, description: "Fundamental AI, machine learning, and deep learning concepts through Dicoding's Google Cloud partner program." },
+  { title: 'Cloud & Generative AI Basics', issuer: 'Dicoding x AWS', date: '2025', image: cloudAwsImage, description: 'AWS Cloud infrastructure and the core concepts of machine learning and generative AI.' },
+  { title: 'Data Visualization Foundations', issuer: 'Dicoding x Google Devs', date: '2025', image: dataVizImage, description: 'Data storytelling and visualization with Google Sheets following established design principles.' },
+  { title: 'Software Development Fundamentals', issuer: 'Dicoding', date: '2025', image: softwareDevImage, description: 'Core HTML, CSS, and JavaScript skills for software development based on industry standards.' },
+  { title: 'Python Programming', issuer: 'Dicoding x Google Devs', date: '2025', image: pythonImage, description: 'Python training covering data handling, control flow, and object oriented programming foundations.' },
+  { title: 'Programming Logic 101', issuer: 'Dicoding', date: '2025', image: logicImage, description: 'Logic gates and computational thinking methods for solving programming problems.' },
 ];
 
 export default function Certificates() {
   const { lang } = useLanguage();
-  const [selectedCert, setSelectedCert] = useState<Certificate | null>(null);
-  const containerRef = useRef(null);
-  const isInView = useInView(containerRef, { once: true, margin: '-80px' });
+  const id = lang === 'id';
+  const [selected, setSelected] = useState<Certificate | null>(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setSelected(null);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [selected]);
 
   return (
-    <section id="certificates" className="py-20 lg:py-28 relative z-10">
-      <div className="glow-blob glow-blob-blue w-[400px] h-[400px] absolute top-[30%] right-[-5%] opacity-[0.06]"></div>
+    <section id="certificates" className="rail-section">
+      <SectionHeader
+        eyebrow={id ? 'Sertifikasi' : 'Certificates'}
+        title={id ? 'Belajar yang tercatat.' : 'Learning on record.'}
+        subtitle={id ? 'Juara 1 dari 59 peserta MTCNA dengan nilai 100%, ditambah enam kelas AI dan pemrograman.' : 'First of 59 MTCNA candidates with a 100% score, plus six AI and programming courses.'}
+      />
 
-      <div className="max-w-7xl mx-auto px-6" ref={containerRef}>
-        
-        <motion.div 
-          initial={{ opacity: 0, y: 30 }} 
-          whileInView={{ opacity: 1, y: 0 }} 
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-accent/5 border border-accent/15 text-accent text-[10px] font-semibold tracking-widest mb-4">
-            CERTIFICATIONS
-          </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4">
-            {lang === 'id' ? 'Galeri' : 'Certificate'} <span className="text-gradient">{lang === 'id' ? 'Sertifikasi' : 'Gallery'}</span>
-          </h2>
-        </motion.div>
-
-        {/* Featured Certificates with special frames and normalized height */}
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="grid grid-cols-1 md:grid-cols-2 gap-6 max-w-5xl mx-auto mb-16"
-        >
-          {/* Featured certificate 1 */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+        {certificates.map((cert, i) => (
+          <motion.button
+            key={cert.title}
+            initial={{ opacity: 0, y: 12 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            onClick={() => setSelectedCert(certificates[0])}
-            className="group glass-card-interactive rounded-2xl cursor-pointer overflow-hidden relative"
-            data-hover
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ delay: (i % 3) * 0.06, duration: 0.5 }}
+            onClick={() => setSelected(cert)}
+            className="glass-card-interactive group text-left p-2.5 cursor-pointer"
           >
-            {/* Special frame effect for featured certificate */}
-            <div className="absolute inset-0 border-2 border-accent/30 rounded-2xl pointer-events-none z-10"></div>
-            <div className="absolute inset-0 shadow-[0_0_30px_rgba(167,139,250,0.15)] pointer-events-none z-10"></div>
-            
-            <div className="flex flex-col h-full">
-              {/* Normalized height container with object-fit: contain */}
-              <div className="w-full h-[280px] relative overflow-hidden bg-bg-elevated">
-                <img
-                  src={certificates[0].image}
-                  alt={certificates[0].title}
-                  className="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg-card/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <div className="inline-block px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-[10px] font-bold tracking-widest w-fit mb-3">
-                  FEATURED
-                </div>
-                <h3 className="text-lg font-bold text-text-primary mb-2 group-hover:text-accent transition-colors duration-300 line-clamp-2">
-                  {certificates[0].title}
-                </h3>
-                <p className="text-text-muted text-xs leading-relaxed mb-4 flex-1 line-clamp-3">
-                  {certificates[0].description}
-                </p>
-                <div className="flex justify-between items-center text-[11px] text-text-muted border-t border-glass-border pt-3">
-                  <span>{certificates[0].issuer}</span>
-                  <span className="text-accent/50">{certificates[0].date}</span>
-                </div>
-              </div>
+            <div className="aspect-[4/3] overflow-hidden rounded-[14px] bg-bg-elevated">
+              <img src={cert.image} alt={cert.title} loading="lazy" className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]" />
             </div>
-          </motion.div>
-
-          {/* Featured certificate 2 */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            onClick={() => setSelectedCert(certificates[1])}
-            className="group glass-card-interactive rounded-2xl cursor-pointer overflow-hidden relative"
-            data-hover
-          >
-            {/* Special frame effect for featured certificate */}
-            <div className="absolute inset-0 border-2 border-accent/30 rounded-2xl pointer-events-none z-10"></div>
-            <div className="absolute inset-0 shadow-[0_0_30px_rgba(167,139,250,0.15)] pointer-events-none z-10"></div>
-            
-            <div className="flex flex-col h-full">
-              {/* Normalized height container with object-fit: contain */}
-              <div className="w-full h-[280px] relative overflow-hidden bg-bg-elevated">
-                <img
-                  src={certificates[1].image}
-                  alt={certificates[1].title}
-                  className="w-full h-full object-contain transform group-hover:scale-105 transition-transform duration-700"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg-card/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              </div>
-              <div className="p-5 flex flex-col flex-1">
-                <div className="inline-block px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-[10px] font-bold tracking-widest w-fit mb-3">
-                  FEATURED
-                </div>
-                <h3 className="text-lg font-bold text-text-primary mb-2 group-hover:text-accent transition-colors duration-300 line-clamp-2">
-                  {certificates[1].title}
-                </h3>
-                <p className="text-text-muted text-xs leading-relaxed mb-4 flex-1 line-clamp-3">
-                  {certificates[1].description}
-                </p>
-                <div className="flex justify-between items-center text-[11px] text-text-muted border-t border-glass-border pt-3">
-                  <span>{certificates[1].issuer}</span>
-                  <span className="text-accent/50">{certificates[1].date}</span>
-                </div>
-              </div>
+            <div className="p-4 pt-5">
+              <h3 className="text-[16px] font-medium text-text-primary leading-snug">{cert.title}</h3>
+              <p className="mt-1.5 text-[13px] text-text-dim">{cert.issuer} · {cert.date}</p>
             </div>
-          </motion.div>
-        </motion.div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {certificates.filter(cert => !cert.isFeatured).map((cert, index) => (
-            <motion.div
-              key={cert.id}
-              initial={{ opacity: 0, y: 30 }}
-              animate={isInView ? { opacity: 1, y: 0 } : {}}
-              transition={{ duration: 0.5, delay: index * 0.08 }}
-              onClick={() => setSelectedCert(cert)}
-              className="group glass-card-interactive rounded-2xl cursor-pointer overflow-hidden"
-              data-hover
-            >
-              <div className="w-full aspect-[4/3] overflow-hidden relative">
-                <img src={cert.image} alt={cert.title} className="w-full h-full object-cover transform group-hover:scale-110 transition-transform duration-1000 opacity-75 group-hover:opacity-100" />
-                <div className="absolute inset-0 bg-gradient-to-t from-bg-card to-transparent opacity-60"></div>
-                <div className="absolute top-3 left-3 px-2.5 py-1 rounded-full bg-bg-primary/70 backdrop-blur-xl text-[9px] font-bold text-accent border border-accent/20 tracking-widest">
-                  {cert.category}
-                </div>
-              </div>
-              <div className="p-5">
-                <h3 className="text-sm font-bold text-text-primary mb-3 group-hover:text-accent transition-colors duration-300 line-clamp-2">
-                  {cert.title}
-                </h3>
-                <div className="flex justify-between items-center text-[11px] text-text-muted border-t border-glass-border pt-3">
-                  <span>{cert.issuer}</span>
-                  <span className="text-accent/50">{cert.date}</span>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
+          </motion.button>
+        ))}
       </div>
 
       <AnimatePresence>
-        {selectedCert && (
-          <motion.div 
+        {selected && (
+          <motion.div
             initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-bg-primary/90 backdrop-blur-2xl"
-            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-[90] flex items-center justify-center px-4 glass-strong"
+            onClick={() => setSelected(null)}
+            role="dialog"
+            aria-modal="true"
+            aria-label={selected.title}
           >
-            <motion.div 
-              initial={{ scale: 0.9, y: 30, opacity: 0 }} 
-              animate={{ scale: 1, y: 0, opacity: 1 }} 
-              exit={{ scale: 0.9, y: 30, opacity: 0 }}
-              transition={{ duration: 0.3, type: 'spring', damping: 25 }}
+            <motion.div
+              initial={{ scale: 0.97, y: 12, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.97, y: 12, opacity: 0 }}
+              transition={{ duration: 0.25 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-bg-card border border-glass-border rounded-3xl p-6 max-w-2xl w-full shadow-card relative overflow-hidden flex flex-col md:flex-row gap-6"
+              className="glass-card bg-bg-card p-3 max-w-3xl w-full relative"
             >
-              <button onClick={() => setSelectedCert(null)} className="absolute top-4 right-4 z-50 text-text-muted hover:text-text-primary bg-bg-elevated p-2 rounded-full transition-colors">
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
+              <button onClick={() => setSelected(null)} aria-label={id ? 'Tutup' : 'Close'} className="absolute top-5 right-5 z-10 w-8 h-8 rounded-full glass-strong text-text-primary flex items-center justify-center cursor-pointer">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth="2"><path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" /></svg>
               </button>
-              
-              <div className="w-full md:w-1/2 h-[300px] rounded-2xl overflow-hidden border border-glass-border bg-bg-elevated">
-                <img src={selectedCert.image} alt={selectedCert.title} className="w-full h-full object-contain" />
-              </div>
-              <div className="w-full md:w-1/2 flex flex-col justify-center">
-                <div className="mb-3 inline-block px-3 py-1 rounded-full bg-accent/10 border border-accent/20 text-accent text-[10px] font-bold tracking-widest w-fit">
-                  {selectedCert.category}
-                </div>
-                <h3 className="text-xl font-bold text-text-primary mb-2 leading-tight">{selectedCert.title}</h3>
-                <p className="text-accent/60 font-medium mb-4 text-sm">{selectedCert.issuer} • {selectedCert.date}</p>
-                <div className="bg-bg-primary/50 p-4 rounded-xl border border-glass-border">
-                  <p className="text-text-muted leading-relaxed text-sm">{selectedCert.description}</p>
-                </div>
+              <img src={selected.image} alt={selected.title} className="w-full max-h-[60vh] object-contain rounded-[14px] bg-bg-elevated" />
+              <div className="p-5">
+                <h3 className="text-xl font-medium text-text-primary">{selected.title}</h3>
+                <p className="mt-1 text-[13px] text-text-dim">{selected.issuer} · {selected.date}</p>
+                <p className="mt-3 text-[15px] text-text-muted leading-relaxed">{selected.description}</p>
               </div>
             </motion.div>
           </motion.div>
