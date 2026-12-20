@@ -39,6 +39,7 @@ export default function TechStack() {
         subtitle={id ? 'Dari model bahasa sampai deployment di server sendiri.' : 'From language models to deploying on my own servers.'}
       />
 
+      {/* First version card: icon and title header, then the stack. One skill per line, never wrapping. */}
       <div className="grid md:grid-cols-3 gap-5">
         {techCategories(id).map((cat, i) => (
           <motion.div
@@ -47,15 +48,15 @@ export default function TechStack() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ delay: i * 0.08, duration: 0.5 }}
-            className="glass-card-interactive p-6 md:p-7"
+            className="glass-card-interactive !rounded-[24px] p-6 md:p-7"
           >
-            <div className="flex items-center gap-3.5 pb-5 border-b border-glass-border">
+            <div className="flex items-center gap-3.5 pb-5 mb-2 border-b border-glass-border">
               <span className="tile">{cat.icon}</span>
-              <h3 className="text-[16px] font-medium text-text-primary">{cat.title}</h3>
+              <h3 className="text-[13px] font-semibold text-text-primary uppercase tracking-[0.1em]">{cat.title}</h3>
             </div>
-            <ul className="mt-5 grid grid-cols-2 gap-x-4 gap-y-3">
+            <ul>
               {cat.skills.map((skill) => (
-                <li key={skill} className="flex items-center gap-2.5 text-[14px] text-text-primary">
+                <li key={skill} className="flex items-center gap-3 py-2.5 border-b border-glass-border last:border-b-0 text-[15px] text-text-primary whitespace-nowrap">
                   <span className="w-1.5 h-1.5 rounded-[2px] bg-accent shrink-0" aria-hidden />
                   {skill}
                 </li>

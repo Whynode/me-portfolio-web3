@@ -171,12 +171,18 @@
   }
   .btn-secondary:hover { border-color: var(--accent); }
 
+  /* Rounded fields. Focus shows as a soft fill change, never a colored edge. */
   .field {
-    @apply w-full rounded-xl px-4 py-3.5 text-sm text-text-primary outline-none transition placeholder:text-text-dim;
+    @apply w-full rounded-full px-5 py-3.5 text-sm text-text-primary outline-none transition-colors placeholder:text-text-dim;
     background: var(--elevated);
     border: 1px solid var(--line);
   }
-  .field:focus { border-color: var(--accent); }
+  .field:focus,
+  .field:focus-visible {
+    outline: none;
+    border-color: var(--line-strong);
+    background: var(--card);
+  }
 }
 
 /* Tech ticker from the first version. Transform only, so it stays on the GPU. */
