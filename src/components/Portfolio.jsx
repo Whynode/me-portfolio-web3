@@ -82,7 +82,6 @@ export default function Portfolio() {
   return (
     <section id="portfolio" className="rail-section">
       <SectionHeader
-        eyebrow="SELECTED WORK"
         title={id ? 'Karya &' : 'Portfolio &'}
         accent={id ? 'Portofolio' : 'Works'}
         subtitle={id ? 'Lima produk yang saya bangun dan pimpin, semuanya bisa dicoba langsung.' : 'Five products I have built and led, all of them live.'}

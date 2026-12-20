@@ -52,7 +52,6 @@ export default function Certificates() {
   return (
     <section id="certificates" className="rail-section">
       <SectionHeader
-        eyebrow="CERTIFICATIONS"
         title={id ? 'Galeri' : 'Certificate'}
         accent={id ? 'Sertifikasi' : 'Gallery'}
         subtitle={id ? 'Juara 1 dari 59 peserta MTCNA dengan nilai 100%, ditambah kelas AI dan pemrograman.' : 'First of 59 MTCNA candidates with a 100% score, plus AI and programming courses.'}

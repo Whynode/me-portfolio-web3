@@ -27,7 +27,6 @@ export default function Contact() {
   return (
     <section id="contact" className="rail-section">
       <SectionHeader
-        eyebrow="GET IN TOUCH"
         title={id ? 'Mari' : "Let's"}
         accent={id ? 'Berkolaborasi' : 'Collaborate'}
         subtitle={id ? 'Saya terbuka untuk peran remote dan proyek baru di AI, legaltech, dan web full stack.' : 'Open to remote roles and new projects in AI, legaltech, and full stack web.'}

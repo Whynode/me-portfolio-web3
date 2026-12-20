@@ -39,7 +39,6 @@ export default function WorkProcess() {
   return (
     <section className="rail-section">
       <SectionHeader
-        eyebrow="WORKFLOW"
         title={id ? 'Proses' : 'Work'}
         accent={id ? 'Kerja' : 'Process'}
         subtitle={id ? 'Empat langkah dari ide sampai produk dipakai orang.' : 'Four steps from idea to a product people use.'}

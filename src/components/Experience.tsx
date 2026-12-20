@@ -20,7 +20,6 @@ export default function Experience() {
   return (
     <section id="experience" className="rail-section">
       <SectionHeader
-        eyebrow="EXPERIENCE"
         title={id ? 'Perjalanan' : 'Career'}
         accent={id ? 'Karier' : 'Journey'}
         subtitle={id ? 'Dari web developer sampai AI engineer dan pemimpin proyek, semuanya di produk yang dipakai orang.' : 'From web developer to AI engineer and project lead, all on products people use.'}

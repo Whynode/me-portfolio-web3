@@ -115,9 +115,6 @@
   .rail-section::before { left: -4px; }
   .rail-section::after { right: -4px; }
 
-  .eyebrow {
-    @apply mb-4 text-[11px] font-semibold uppercase tracking-[0.14em] text-text-muted;
-  }
 }
 
 @layer utilities {

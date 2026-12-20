@@ -22,14 +22,12 @@ export default function AboutMe() {
 
   return (
     <section id="about" className="rail-section">
-      <p className="eyebrow text-center">ABOUT ME</p>
-
       <motion.p
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-        className="text-[28px] md:text-[40px] lg:text-[46px] leading-[1.18] font-medium tracking-[-0.03em] text-text-primary max-w-5xl mx-auto text-center"
+        className="text-[28px] md:text-[40px] lg:text-[46px] leading-[1.18] font-medium tracking-[-0.03em] text-text-primary max-w-5xl mx-auto text-justify [text-align-last:center] [hyphens:manual]"
       >
         {id ? (
           <>Saya membangun produk AI untuk dunia hukum dan karier. <span className="text-text-dim">Asisten riset di atas 880.000+ dokumen resmi, portal berita hukum dengan asisten JO.AI, sistem uji tuntas perusahaan, dan platform karier dengan 12.000+ lowongan.</span> Saya menulis kodenya, merancang sistemnya, dan memimpin timnya sampai produk itu benar benar dipakai.</>

@@ -34,7 +34,6 @@ export default function TechStack() {
   return (
     <section id="techstack" className="rail-section">
       <SectionHeader
-        eyebrow="TECH STACK"
         title={id ? 'Matriks' : 'Tech'}
         accent={id ? 'Keahlian' : 'Matrix'}
         subtitle={id ? 'Dari model bahasa dan pipeline RAG sampai deployment di server sendiri.' : 'From language models and RAG pipelines to deploying on my own servers.'}
