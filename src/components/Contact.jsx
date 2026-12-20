@@ -23,7 +23,7 @@ export default function Contact() {
         subtitle={id ? 'Terbuka untuk peran remote dan proyek AI baru.' : 'Open to remote roles and new AI projects.'}
       />
 
-      <div className="max-w-2xl mx-auto">
+      <div>
         <form onSubmit={onSubmit} className="glass-card !rounded-[32px] p-5 md:p-7 flex flex-col gap-3.5">
           <div className="grid md:grid-cols-2 gap-3.5">
             <label className="sr-only" htmlFor="c-name">{id ? 'Nama' : 'Name'}</label>

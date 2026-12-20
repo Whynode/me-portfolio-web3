@@ -19,7 +19,7 @@ export default function Experience() {
 
       {/* Three columns: period left of the line, the line and dot, then the role aligned with the dot.
           The details sit in a soft gradient panel instead of a boxed card. */}
-      <ol className="max-w-5xl mx-auto">
+      <ol>
         {getExperience(id).map((r, i, all) => {
           const first = i === 0;
           const last = i === all.length - 1;

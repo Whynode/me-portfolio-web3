@@ -14,8 +14,9 @@ export default function Footer() {
   ];
 
   return (
-    <footer className="rail-section !pt-16 !pb-10">
-      <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-10">
+    <footer className="rail-section !pt-20 !pb-10">
+      {/* First version footer: logo and tagline left, social tiles right, copyright centered below. */}
+      <div className="flex flex-col md:flex-row justify-between items-center gap-8 mb-12">
         <div className="text-center md:text-left">
           <a href="#home" className="text-xl font-semibold text-text-primary tracking-tight block mb-1.5">
             ARYA<span className="text-accent">.</span>
@@ -40,8 +41,6 @@ export default function Footer() {
           ))}
         </div>
       </div>
-
-      <div className="h-px bg-glass-border mb-8" />
 
       <p className="text-center text-[13px] text-text-dim">
         &copy; {currentYear} Arya Suhendra. {lang === 'id' ? 'Seluruh hak cipta dilindungi.' : 'All rights reserved.'}

@@ -85,7 +85,7 @@ export default function ProjectDetail() {
 
       {/* Overview in the About style: one dense justified block. */}
       <section className="rail-section">
-        <p className="max-w-4xl mx-auto text-[18px] md:text-[26px] leading-[1.45] font-medium tracking-[-0.02em] text-text-muted text-justify md:[text-align-last:justify]">
+        <p className="text-[18px] md:text-[30px] leading-[1.42] font-medium tracking-[-0.02em] text-text-muted text-justify md:[text-align-last:justify]">
           {project.overview}
         </p>
       </section>

@@ -20,13 +20,13 @@ export default function AboutMe() {
     <section id="about" className="rail-section">
       {/* Hook, proof by product, credibility, then a call to talk.
           Hook and close are bright, the proof is muted with its numbers lit, so a 10 second skim still lands.
-          Font sizes 27 (ID) and 28 (EN) were measured so the last line is about 90% full before justifying it. */}
+          Font sizes 31 (ID) and 30 (EN) were measured at full content width so the last line is about 90% full before justifying it. */}
       <motion.p
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-        className={`max-w-4xl mx-auto text-[20px] ${id ? 'md:text-[27px]' : 'md:text-[28px]'} leading-[1.42] font-medium tracking-[-0.02em] text-text-muted text-justify [text-align-last:center] md:[text-align-last:justify]`}
+        className={`text-[20px] ${id ? 'md:text-[31px]' : 'md:text-[30px]'} leading-[1.42] font-medium tracking-[-0.02em] text-text-muted text-justify [text-align-last:center] md:[text-align-last:justify]`}
       >
         {id ? (
           <>
@@ -51,7 +51,7 @@ export default function AboutMe() {
         )}
       </motion.p>
 
-      <dl className="mt-14 max-w-4xl mx-auto grid grid-cols-2 lg:grid-cols-4 border-y border-glass-border">
+      <dl className="mt-14 grid grid-cols-2 lg:grid-cols-4 border-y border-glass-border">
         {facts(id).map((f, i) => (
           <div key={f.label} className={`py-5 px-3 text-center border-glass-border ${i % 2 === 1 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
             <dt className="text-[12px] text-text-dim">{f.label}</dt>

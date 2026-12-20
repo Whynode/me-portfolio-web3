@@ -58,7 +58,7 @@ export default function Certificates() {
       />
 
       {/* Featured pair, as in the first version */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 max-w-5xl mx-auto mb-5">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-5">
         {featured.map((cert, i) => (
           <motion.button
             key={cert.title}
@@ -81,7 +81,7 @@ export default function Certificates() {
         ))}
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-5xl mx-auto">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {rest.map((cert, i) => {
           // A lone card in the last row stretches across it, laid out sideways.
           const wide = i === rest.length - 1 && rest.length % 4 === 1;
