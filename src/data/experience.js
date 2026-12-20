@@ -1,5 +1,5 @@
 // Work history, taken from the approved CV (dokumen/sumber/cv.html). Same dates, same three points per role.
-// Ordered by start date, newest first. Each point is sized to fill two justified lines on desktop.
+// Ordered like a timeline: current roles first, then by end date, newest to oldest. Each point is sized to fill two justified lines on desktop.
 export const getExperience = (id) => [
   {
     role: 'Full Stack Developer', org: 'InfoLoker, PT Sarana Keadilan Nasional',
@@ -41,6 +41,19 @@ export const getExperience = (id) => [
     ],
   },
   {
+    role: 'Project Manager', org: 'Juncto Media',
+    period: id ? 'Juni 2026 s.d. Sekarang' : 'June 2026 to Present',
+    points: id ? [
+      'Memimpin 10+ proyek konten dan kampanye digital dari tahap brief hingga serah terima dengan ketepatan tenggat sekitar 90% melalui perencanaan sprint dan papan tugas yang terstruktur.',
+      'Membangun alur AI Automation dengan n8n dan Claude untuk riset topik, penulisan draf, dan penjadwalan publikasi sehingga waktu produksi konten berkurang sekitar 40% tanpa menambah anggota tim.',
+      'Mengoordinasikan 5 anggota tim produksi lintas peran melalui rapat progres mingguan dan laporan berkala kepada klien sehingga revisi dari klien turun sekitar 30% sejak awal kerja sama.',
+    ] : [
+      'Led 10+ content and digital campaign projects from brief to handover with about 90% of deadlines met through sprint planning and a clearly structured task board shared across the whole team.',
+      'Built an AI automation flow with n8n and Claude for topic research, draft writing, and publishing schedules, cutting content production time by about 40% without adding a single team member.',
+      'Coordinated 5 production team members across roles through weekly progress meetings and regular client reports, so client revisions dropped by about 30% since the start of the partnership.',
+    ],
+  },
+  {
     role: 'Software Engineer', org: 'Corplex, Firma MRWP Attorneys at Law',
     period: id ? 'Juli 2026 s.d. September 2026' : 'July 2026 to September 2026',
     points: id ? [
@@ -67,32 +80,6 @@ export const getExperience = (id) => [
     ],
   },
   {
-    role: 'Project Manager', org: 'Juncto Media',
-    period: id ? 'Juni 2026 s.d. Sekarang' : 'June 2026 to Present',
-    points: id ? [
-      'Memimpin 10+ proyek konten dan kampanye digital dari tahap brief hingga serah terima dengan ketepatan tenggat sekitar 90% melalui perencanaan sprint dan papan tugas yang terstruktur.',
-      'Membangun alur AI Automation dengan n8n dan Claude untuk riset topik, penulisan draf, dan penjadwalan publikasi sehingga waktu produksi konten berkurang sekitar 40% tanpa menambah anggota tim.',
-      'Mengoordinasikan 5 anggota tim produksi lintas peran melalui rapat progres mingguan dan laporan berkala kepada klien sehingga revisi dari klien turun sekitar 30% sejak awal kerja sama.',
-    ] : [
-      'Led 10+ content and digital campaign projects from brief to handover with about 90% of deadlines met through sprint planning and a clearly structured task board shared across the whole team.',
-      'Built an AI automation flow with n8n and Claude for topic research, draft writing, and publishing schedules, cutting content production time by about 40% without adding a single team member.',
-      'Coordinated 5 production team members across roles through weekly progress meetings and regular client reports, so client revisions dropped by about 30% since the start of the partnership.',
-    ],
-  },
-  {
-    role: 'Web Developer', org: 'JagaHukum, PT Sarana Keadilan Nasional',
-    period: id ? 'Juni 2026 s.d. Agustus 2026' : 'June 2026 to August 2026',
-    points: id ? [
-      'Membangun aplikasi web jagahukum.com dalam 3 bahasa (Indonesia, Inggris, Mandarin) menggunakan Next.js dan TypeScript dengan struktur ramah SEO sehingga siap menjangkau pengguna lintas negara.',
-      'Mengembangkan modul manajemen perkara berbasis peran yang menyatukan tahapan, tenggat, berkas, dan tim dalam satu tempat sehingga koordinasi manual tim advokat berkurang sekitar 30%.',
-      'Membangun sistem langganan 6 paket senilai Rp0 hingga Rp999.999 per bulan berbasis saldo token, lengkap dengan promo diskon 40% bulan pertama untuk mendorong konversi pengguna baru.',
-    ] : [
-      'Built the jagahukum.com web app in 3 languages (Indonesian, English, Mandarin) with Next.js and TypeScript on an SEO friendly structure, ready to reach users across several countries.',
-      'Developed a role based case management module that brings stages, deadlines, files, and the team into one place, reducing manual coordination across the advocate team by about 30%.',
-      'Built a 6 plan subscription system from Rp0 to Rp999,999 a month based on a token balance, complete with a 40% first month discount to push conversion among brand new users.',
-    ],
-  },
-  {
     role: 'Full Stack Developer (Independent Contractor)', org: id ? 'Novexia FZE, Uni Emirat Arab' : 'Novexia FZE, United Arab Emirates',
     period: id ? 'Juni 2026 s.d. September 2026' : 'June 2026 to September 2026',
     points: id ? [
@@ -116,6 +103,19 @@ export const getExperience = (id) => [
       'Built 4 integrated business systems for inventory, transactions, customers, and reporting that handle 500+ products and 500+ transactions a month, cutting the admin workload by about 40%.',
       'Developed a real time operations dashboard that turned a 3 hour business report into less than 1 hour, so the owner can track stock and sales every single day without extra effort.',
       'Set up the VPS, CI/CD, and a private mail server that processes 2,000+ emails a month with uptime above 99% plus automatic backups for all of the operational data of the business.',
+    ],
+  },
+  {
+    role: 'Web Developer', org: 'JagaHukum, PT Sarana Keadilan Nasional',
+    period: id ? 'Juni 2026 s.d. Agustus 2026' : 'June 2026 to August 2026',
+    points: id ? [
+      'Membangun aplikasi web jagahukum.com dalam 3 bahasa (Indonesia, Inggris, Mandarin) menggunakan Next.js dan TypeScript dengan struktur ramah SEO sehingga siap menjangkau pengguna lintas negara.',
+      'Mengembangkan modul manajemen perkara berbasis peran yang menyatukan tahapan, tenggat, berkas, dan tim dalam satu tempat sehingga koordinasi manual tim advokat berkurang sekitar 30%.',
+      'Membangun sistem langganan 6 paket senilai Rp0 hingga Rp999.999 per bulan berbasis saldo token, lengkap dengan promo diskon 40% bulan pertama untuk mendorong konversi pengguna baru.',
+    ] : [
+      'Built the jagahukum.com web app in 3 languages (Indonesian, English, Mandarin) with Next.js and TypeScript on an SEO friendly structure, ready to reach users across several countries.',
+      'Developed a role based case management module that brings stages, deadlines, files, and the team into one place, reducing manual coordination across the advocate team by about 30%.',
+      'Built a 6 plan subscription system from Rp0 to Rp999,999 a month based on a token balance, complete with a 40% first month discount to push conversion among brand new users.',
     ],
   },
   {
