@@ -9,24 +9,44 @@ const facts = (id: boolean) => [
   { label: id ? 'Pendidikan' : 'Education', value: id ? 'SMK Telematika, TKJ 2026' : 'SMK Telematika, Networking 2026' },
 ];
 
+// Numbers stay bright inside the muted proof sentences.
+const N = ({ children }: { children: React.ReactNode }) => <span className="text-text-primary">{children}</span>;
+
 export default function AboutMe() {
   const { lang } = useLanguage();
   const id = lang === 'id';
 
   return (
     <section id="about" className="rail-section">
-      {/* One dense justified statement plus a single row of facts. */}
+      {/* Hook, proof by product, credibility, then a call to talk.
+          Hook and close are bright, the proof is muted with its numbers lit, so a 10 second skim still lands. */}
       <motion.p
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: '-60px' }}
         transition={{ duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
-        className="max-w-4xl mx-auto text-[24px] md:text-[32px] leading-[1.3] font-medium tracking-[-0.025em] text-text-primary text-justify [text-align-last:center]"
+        className="max-w-4xl mx-auto text-[20px] md:text-[26px] leading-[1.42] font-medium tracking-[-0.02em] text-text-muted text-justify [text-align-last:center]"
       >
         {id ? (
-          <>Saya membangun produk AI untuk hukum dan karier, <span className="text-text-dim">dari asisten riset di atas 880.000+ dokumen sampai platform dengan 12.000+ lowongan.</span> Saya menulis kodenya, merancang sistemnya, dan memimpin timnya sampai produk benar benar dipakai.</>
+          <>
+            <span className="text-text-primary">Riset hukum yang dulu makan berjam jam kini selesai dalam hitungan menit.</span>{' '}
+            Itu yang saya bangun di JagaHukum, asisten AI yang membaca <N>880.000+ dokumen resmi</N> dan menjawab <N>di bawah 500 ms</N> lengkap dengan kutipan pasalnya.
+            Di InfoLoker, <N>12.000+ lowongan</N> diperiksa agar lulusan baru tidak tertipu.
+            Di Corplex, uji tuntas <N>8 aspek hukum</N> perusahaan berjalan terus, bukan setahun sekali.
+            Di Juncto, berita hukum dari pusat sampai daerah sampai ke pembaca.{' '}
+            <span className="text-text-primary">Saya menulis kodenya, merancang sistemnya, dan memimpin timnya untuk klien di Indonesia dan Uni Emirat Arab.</span>{' '}
+            Butuh orang yang membawa ide AI sampai benar benar dipakai? <a href="#contact" className="text-accent hover:underline underline-offset-4">Mari bicara.</a>
+          </>
         ) : (
-          <>I build AI products for law and careers, <span className="text-text-dim">from a research assistant over 880,000+ documents to a platform with 12,000+ jobs.</span> I write the code, design the system, and lead the team until people actually use it.</>
+          <>
+            <span className="text-text-primary">Legal research that used to take hours now takes minutes.</span>{' '}
+            That is what I built at JagaHukum, an AI assistant that reads <N>880,000+ official documents</N> and answers <N>in under 500 ms</N>, citing every article.
+            At InfoLoker, <N>12,000+ job listings</N> are screened so fresh graduates do not get scammed.
+            At Corplex, due diligence across <N>8 legal areas</N> runs continuously, not once a year.
+            At Juncto, legal news reaches readers from the capital to every region.{' '}
+            <span className="text-text-primary">I write the code, design the system, and lead the team, for clients in Indonesia and the United Arab Emirates.</span>{' '}
+            Need someone who takes an AI idea all the way to real users? <a href="#contact" className="text-accent hover:underline underline-offset-4">Let's talk.</a>
+          </>
         )}
       </motion.p>
 
