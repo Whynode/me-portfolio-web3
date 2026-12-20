@@ -84,7 +84,7 @@ export default function Portfolio() {
       <SectionHeader
         title={id ? 'Karya &' : 'Portfolio &'}
         accent={id ? 'Portofolio' : 'Works'}
-        subtitle={id ? 'Lima produk yang saya bangun dan pimpin, semuanya bisa dicoba langsung.' : 'Five products I have built and led, all of them live.'}
+        subtitle={id ? 'Lima produk yang saya bangun dan pimpin, semuanya aktif.' : 'Five products I built and led, all of them live.'}
       />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">

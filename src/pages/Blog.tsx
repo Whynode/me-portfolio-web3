@@ -440,7 +440,7 @@ export default function Blog() {
       >
         <h1 className="text-4xl md:text-5xl font-medium text-text-primary mb-4 tracking-[-0.03em]">Catatan teknologi.</h1>
         <p className="text-text-muted max-w-lg mx-auto text-[15px]">
-          Eksplorasi mendalam tentang tools dan bahasa pemrograman yang membentuk ekosistem pembangunan digital modern.
+          Catatan singkat tentang tools dan bahasa pemrograman.
         </p>
       </motion.div>
 

@@ -22,7 +22,7 @@ export default function Experience() {
       <SectionHeader
         title={id ? 'Perjalanan' : 'Career'}
         accent={id ? 'Karier' : 'Journey'}
-        subtitle={id ? 'Dari web developer sampai AI engineer dan pemimpin proyek, semuanya di produk yang dipakai orang.' : 'From web developer to AI engineer and project lead, all on products people use.'}
+        subtitle={id ? 'Dari web developer sampai AI engineer dan pemimpin proyek.' : 'From web developer to AI engineer and project lead.'}
       />
 
       {/* Timeline from the first version: one line, a dot per role. */}

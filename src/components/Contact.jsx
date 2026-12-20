@@ -29,7 +29,7 @@ export default function Contact() {
       <SectionHeader
         title={id ? 'Mari' : "Let's"}
         accent={id ? 'Berkolaborasi' : 'Collaborate'}
-        subtitle={id ? 'Saya terbuka untuk peran remote dan proyek baru di AI, legaltech, dan web full stack.' : 'Open to remote roles and new projects in AI, legaltech, and full stack web.'}
+        subtitle={id ? 'Terbuka untuk peran remote dan proyek AI baru.' : 'Open to remote roles and new AI projects.'}
       />
 
       {/* First version layout: info cards on the left, form on the right */}

@@ -36,7 +36,7 @@ export default function TechStack() {
       <SectionHeader
         title={id ? 'Matriks' : 'Tech'}
         accent={id ? 'Keahlian' : 'Matrix'}
-        subtitle={id ? 'Dari model bahasa dan pipeline RAG sampai deployment di server sendiri.' : 'From language models and RAG pipelines to deploying on my own servers.'}
+        subtitle={id ? 'Dari model bahasa sampai deployment di server sendiri.' : 'From language models to deploying on my own servers.'}
       />
 
       <div className="grid md:grid-cols-3 gap-5">

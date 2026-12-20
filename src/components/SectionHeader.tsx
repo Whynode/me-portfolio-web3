@@ -14,7 +14,7 @@ export default function SectionHeader({ title, accent, subtitle }: { title: stri
       <h2 className="text-3xl md:text-[44px] md:leading-[1.1] font-medium text-text-primary">
         {title}{accent && <> <span className="text-accent">{accent}</span></>}
       </h2>
-      {subtitle && <p className="mt-4 text-[17px] leading-relaxed text-text-muted max-w-2xl mx-auto">{subtitle}</p>}
+      {subtitle && <p className="mt-4 text-[17px] leading-relaxed text-text-muted md:whitespace-nowrap">{subtitle}</p>}
     </motion.div>
   );
 }
