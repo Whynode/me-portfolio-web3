@@ -55,6 +55,9 @@ export default function ProjectDetail() {
   const idx = projectKeys.indexOf(key);
   const prev = idx > 0 ? projectKeys[idx - 1] : null;
   const next = idx < projectKeys.length - 1 ? projectKeys[idx + 1] : null;
+  // Show the bare domain as the link text, unless it is a long hosting address.
+  const host = project.liveUrl ? new URL(project.liveUrl).hostname.replace(/^www\./, '') : '';
+  const siteLabel = host.length > 24 ? (isId ? 'Kunjungi situs' : 'Visit site') : host;
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -70,18 +73,26 @@ export default function ProjectDetail() {
         </Link>
 
         <motion.header initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-10 mb-10">
-          {/* Title with the site button above the rule, role and period inside it. */}
-          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
-            <h1 className="text-4xl md:text-[52px] font-medium text-text-primary tracking-[-0.035em] leading-[1.05]">{project.title}</h1>
+          {/* Quiet header: title, one muted meta line, and the site as a light text link. */}
+          <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-x-8 gap-y-4">
+            <div>
+              <h1 className="text-4xl md:text-[52px] font-medium text-text-primary tracking-[-0.035em] leading-[1.05]">{project.title}</h1>
+              <p className="mt-3 text-[15px] text-text-muted">
+                {project.role}<span className="mx-2.5 text-text-dim" aria-hidden>·</span>{project.date}
+              </p>
+            </div>
             {project.liveUrl && (
-              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
-                {isId ? 'Kunjungi website' : 'Visit website'} <span aria-hidden>↗</span>
+              <a
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center gap-1.5 text-[15px] text-accent hover:opacity-80 transition-opacity"
+                aria-label={`${isId ? 'Kunjungi' : 'Visit'} ${host}`}
+              >
+                {siteLabel}
+                <span aria-hidden className="transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
               </a>
             )}
-          </div>
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 py-3.5 border-y border-glass-border text-[14px]">
-            <p><span className="text-text-dim">{isId ? 'Peran' : 'Role'}</span> <span className="ml-2 text-text-primary">{project.role}</span></p>
-            <p><span className="text-text-dim">{isId ? 'Periode' : 'Period'}</span> <span className="ml-2 text-text-primary">{project.date}</span></p>
           </div>
         </motion.header>
 
