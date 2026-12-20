@@ -96,7 +96,7 @@ function LoadingSkeleton() {
           className="mt-6 overflow-hidden"
         >
           <p className="text-[10px] md:text-xs text-text-muted tracking-[0.5em] uppercase font-bold text-gradient">
-            Merancang Realitas Digital
+            AI Engineer &amp; Full Stack Developer
           </p>
           <motion.div 
             initial={{ scaleX: 0 }}
