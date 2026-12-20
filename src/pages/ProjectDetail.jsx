@@ -9,8 +9,10 @@ import imgInfoLoker from '../assets/portfolio_image/project-infoloker.jpg';
 import imgCorplex from '../assets/portfolio_image/project-corplex.jpg';
 import imgVico from '../assets/portfolio_image/project-vico.png';
 import imgJuncto from '../assets/portfolio_image/project-juncto.jpg';
+import imgFerryshop from '../assets/portfolio_image/project-ferryshop.jpg';
+import imgTelematika from '../assets/portfolio_image/project-telematika.jpg';
 
-const projectKeys = ['jagahukum', 'juncto', 'infoloker', 'corplex', 'vico-prd-generator'];
+const projectKeys = ['jagahukum', 'juncto', 'infoloker', 'corplex', 'ferryshop', 'smks-telematika', 'vico-prd-generator'];
 
 const projectDatabase = (lang) => {
   const id = lang === 'id';
@@ -135,6 +137,62 @@ const projectDatabase = (lang) => {
         : 'Guaranteeing each company\'s confidential data stays fully isolated, and using LLMs only for drafting while legal checks stay deterministic.',
       liveUrl: 'https://corplexsystem.com',
     },
+    ferryshop: {
+      title: 'Ferryshop',
+      category: 'E-COMMERCE',
+      date: id ? 'Juni s.d. September 2026' : 'June to September 2026',
+      role: 'Full Stack Developer',
+      image: imgFerryshop,
+      overview: id
+        ? 'Ferryshop adalah ekosistem digital untuk sebuah toko, mulai dari website publik, sistem inventori, dashboard operasional, sampai mail server privat. Sistem mengelola 500+ produk dan 500+ transaksi per bulan, memangkas pekerjaan admin sekitar 40%, dan mempercepat laporan dari 3 jam menjadi kurang dari 1 jam dengan uptime yang terjaga di atas 99%.'
+        : 'Ferryshop is a complete digital ecosystem for a shop, from the public website and inventory system to an operations dashboard and a private mail server for the team. It reliably handles 500+ products and 500+ transactions a month, cuts routine admin work by about 40%, and turns a 3 hour report into less than 1 hour, all with uptime above 99% on its own servers.',
+      techStack: ['Next.js', 'TypeScript', 'PostgreSQL', 'Supabase', 'Docker', 'Linux VPS', 'GitHub Actions', 'n8n'],
+      features: id ? [
+        'Website publik dengan katalog 500+ produk',
+        'Sistem inventori dan pencatatan transaksi',
+        'Dashboard operasional dengan laporan otomatis',
+        'Mail server privat untuk 2.000+ email per bulan',
+        'Deploy otomatis dengan Docker dan GitHub Actions',
+      ] : [
+        'Public website with a 500+ product catalog',
+        'Inventory system and transaction records',
+        'Operations dashboard with automatic reports',
+        'Private mail server for 2,000+ emails a month',
+        'Automatic deploys with Docker and GitHub Actions',
+      ],
+      challenges: id
+        ? 'Menyatukan toko, stok, dan laporan dalam satu sistem yang stabil di server sendiri dengan uptime di atas 99%.'
+        : 'Bringing the shop, stock, and reports into one system that stays stable on its own server with uptime above 99%.',
+      liveUrl: null,
+    },
+    'smks-telematika': {
+      title: 'SMKS Telematika',
+      category: id ? 'PENDIDIKAN' : 'EDUCATION',
+      date: id ? 'Maret 2026' : 'March 2026',
+      role: 'Full Stack Developer',
+      image: imgTelematika,
+      overview: id
+        ? 'Website resmi SMKS Telematika Indramayu yang dibangun ulang dengan Next.js untuk menangani pendaftaran siswa baru secara online. Situs memuat halaman program TKJ dan MikroTik Academy, fasilitas, prestasi, serta artikel yang dikelola dari dashboard admin. Halaman dioptimalkan untuk SEO dan tetap cepat meski jaringan sekolah terbatas saat masa PPDB.'
+        : 'The official website of SMKS Telematika Indramayu, rebuilt with Next.js to handle online student admissions. It covers the networking and MikroTik Academy programs, facilities, achievements, and articles managed from an admin dashboard. Pages are optimized for search and stay fast even on the limited school network during the busy admission season.',
+      techStack: ['Next.js', 'Tailwind CSS', 'Prisma', 'Vercel'],
+      features: id ? [
+        'Pendaftaran PPDB online',
+        'Halaman program TKJ dan MikroTik Academy',
+        'Galeri fasilitas dan prestasi siswa',
+        'Artikel dan berita yang dikelola dari dashboard admin',
+        'Optimasi SEO untuk pencarian Google',
+      ] : [
+        'Online student admissions',
+        'Networking and MikroTik Academy program pages',
+        'Facilities and student achievement gallery',
+        'Articles and news managed from an admin dashboard',
+        'SEO tuned for Google search',
+      ],
+      challenges: id
+        ? 'Menangani lonjakan pengunjung saat masa PPDB dan menjaga situs tetap cepat meski jaringan sekolah terbatas.'
+        : 'Handling traffic spikes during admissions and keeping the site fast on a limited school network.',
+      liveUrl: 'https://www.smkti.sch.id',
+    },
     'vico-prd-generator': {
       title: 'VICO | PRD Generator',
       category: 'AI TOOL',
@@ -192,14 +250,18 @@ export default function ProjectDetail() {
         </Link>
 
         <motion.header initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="mt-10 mb-10">
-          <h1 className="text-4xl md:text-[52px] font-medium text-text-primary tracking-[-0.035em] leading-[1.05]">{project.title}</h1>
-          {/* Role, period and the site button share one ruled row. */}
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 py-3 border-y border-glass-border text-[14px]">
+          {/* Title with the site button above the rule, role and period inside it. */}
+          <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-4">
+            <h1 className="text-4xl md:text-[52px] font-medium text-text-primary tracking-[-0.035em] leading-[1.05]">{project.title}</h1>
+            {project.liveUrl && (
+              <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                {isId ? 'Kunjungi website' : 'Visit website'} <span aria-hidden>↗</span>
+              </a>
+            )}
+          </div>
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-2 py-3.5 border-y border-glass-border text-[14px]">
             <p><span className="text-text-dim">{isId ? 'Peran' : 'Role'}</span> <span className="ml-2 text-text-primary">{project.role}</span></p>
             <p><span className="text-text-dim">{isId ? 'Periode' : 'Period'}</span> <span className="ml-2 text-text-primary">{project.date}</span></p>
-            <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn-primary !py-2 !px-5 sm:ml-auto">
-              {isId ? 'Kunjungi website' : 'Visit website'} <span aria-hidden>↗</span>
-            </a>
           </div>
         </motion.header>
 

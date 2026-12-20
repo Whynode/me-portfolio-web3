@@ -9,6 +9,8 @@ import imgInfoLoker from '../assets/portfolio_image/project-infoloker.jpg';
 import imgCorplex from '../assets/portfolio_image/project-corplex.jpg';
 import imgJuncto from '../assets/portfolio_image/project-juncto.jpg';
 import imgVico from '../assets/portfolio_image/project-vico.png';
+import imgFerryshop from '../assets/portfolio_image/project-ferryshop.jpg';
+import imgTelematika from '../assets/portfolio_image/project-telematika.jpg';
 
 // Cards stay short on purpose: category, name, a two line summary. Everything else lives on the detail page.
 const projects = (id) => [
@@ -24,28 +26,42 @@ const projects = (id) => [
     image: imgJuncto,
     category: id ? 'Media Hukum' : 'Legal Media',
     title: 'Juncto Media',
-    description: id ? 'Portal berita hukum dengan asisten JO.AI.' : 'Legal news portal with the JO.AI assistant.',
+    description: id ? 'Portal berita hukum dari pusat sampai daerah, dengan asisten JO.AI.' : 'Legal news portal from capital to regions, with the JO.AI assistant.',
   },
   {
     slug: 'infoloker',
     image: imgInfoLoker,
     category: 'Career AI',
     title: 'InfoLoker',
-    description: id ? 'Platform karier, 12.000+ lowongan terverifikasi.' : 'Career platform with 12,000+ verified jobs.',
+    description: id ? 'Platform karier dengan 12.000+ lowongan terverifikasi untuk lulusan.' : 'Career platform with 12,000+ verified jobs for fresh graduates.',
   },
   {
     slug: 'corplex',
     image: imgCorplex,
     category: 'Legaltech',
     title: 'Corplex',
-    description: id ? 'Uji tuntas hukum 8 aspek yang berjalan terus.' : 'Continuous legal due diligence across 8 areas.',
+    description: id ? 'Uji tuntas hukum perusahaan di 8 aspek yang berjalan terus menerus.' : 'Continuous legal due diligence across 8 areas of a company.',
+  },
+  {
+    slug: 'ferryshop',
+    image: imgFerryshop,
+    category: 'E-commerce',
+    title: 'Ferryshop',
+    description: id ? 'Website, inventori, dan dashboard toko dengan 500+ produk.' : 'Shop website, inventory, and dashboard with 500+ products.',
+  },
+  {
+    slug: 'smks-telematika',
+    image: imgTelematika,
+    category: id ? 'Pendidikan' : 'Education',
+    title: 'SMKS Telematika',
+    description: id ? 'Website resmi sekolah dengan PPDB online dan artikel dari CMS.' : 'Official school website with online admissions and a CMS.',
   },
   {
     slug: 'vico-prd-generator',
     image: imgVico,
     category: 'AI Tool',
     title: 'VICO',
-    description: id ? 'Generator PRD berbasis AI, dari ide jadi spesifikasi.' : 'AI PRD generator, from idea to spec.',
+    description: id ? 'Generator PRD berbasis AI yang mengubah ide jadi spesifikasi teknis.' : 'AI PRD generator that turns an idea into a technical spec.',
   },
 ];
 
@@ -104,10 +120,10 @@ export default function Portfolio() {
       <SectionHeader
         title={id ? 'Karya &' : 'Portfolio &'}
         accent={id ? 'Portofolio' : 'Works'}
-        subtitle={id ? 'Lima produk yang saya bangun dan pimpin, semuanya aktif.' : 'Five products I built and led, all of them live.'}
+        subtitle={id ? 'Tujuh produk yang saya bangun dan pimpin.' : 'Seven products I built and led.'}
       />
 
-      {/* JagaHukum leads as one large card, the other four sit in a row beneath it. */}
+      {/* JagaHukum leads as one large card, the other six sit in a 3 by 2 grid beneath it. */}
       <motion.div
         initial={{ opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -118,7 +134,7 @@ export default function Portfolio() {
         <FeaturedCard project={first} />
       </motion.div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-5">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         {rest.map((p, i) => (
           <motion.div
             key={p.slug}
